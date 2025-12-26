@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!-- TEMPLATE_FIXED_VERSION_2024_V3_FINAL -->
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ceramic &amp; Pottery Shop - Desktop Variant</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eead2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221c10",
+                        "earth-dark": "#1b170d",
+                        "earth-muted": "#9a804c",
+                        "earth-light": "#f3efe7",
+                        "earth-border": "#e7dfcf",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-earth-dark dark:text-gray-100 transition-colors duration-200 min-h-screen">
+    <header
+        class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-earth-border dark:border-white/10">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a class="text-2xl font-bold tracking-tight text-earth-dark dark:text-white"
+                    href="{% url 'store:home' %}">
+                    Ceramic Shop
+                </a>
+            </div>
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-sm font-medium text-earth-dark dark:text-white hover:text-primary transition-colors"
+                    href="{% url 'store:product_listing' %}">Shop</a>
+                <a class="text-earth-muted dark:text-gray-400 font-medium text-sm hover:text-earth-dark dark:hover:text-white transition-colors"
+                    href="#">New Arrivals</a>
+                <a class="text-earth-muted dark:text-gray-400 font-medium text-sm hover:text-earth-dark dark:hover:text-white transition-colors"
+                    href="#">Our Story</a>
+                <a class="text-earth-muted dark:text-gray-400 font-medium text-sm hover:text-earth-dark dark:hover:text-white transition-colors"
+                    href="#">Journal</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="{% url 'store:wishlist' %}"
+                    class="flex items-center justify-center p-2 text-earth-dark dark:text-white hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors">
+                    <span class="material-symbols-outlined">favorite_border</span>
+                </a>
+                <a href="{% url 'store:cart' %}"
+                    class="relative flex items-center justify-center p-2 text-earth-dark dark:text-white hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                    <span
+                        class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">0</span>
+                </a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'store:logout' %}"
+                    class="flex items-center justify-center p-2 text-earth-dark dark:text-white hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors">
+                    <span class="material-symbols-outlined">logout</span>
+                </a>
+                {% else %}
+                <a href="{% url 'store:login' %}"
+                    class="flex items-center justify-center p-2 text-earth-dark dark:text-white hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors">
+                    <span class="material-symbols-outlined">person</span>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+    <main class="max-w-[1600px] mx-auto px-6 lg:px-12 py-8 lg:py-12">
+        <div class="flex flex-col lg:flex-row gap-12">
+            <aside class="w-full lg:w-72 shrink-0 space-y-10">
+                <div class="space-y-4 border-b border-earth-border dark:border-white/10 pb-8">
+                    <h3 class="text-base font-bold text-earth-dark dark:text-white">Price Range</h3>
+                    <form method="GET" action="{% url 'store:product_listing' %}" class="space-y-4">
+                        {% if sort_by %}
+                        <input type="hidden" name="sort" value="{{ sort_by }}">
+                        {% endif %}
+                        <div class="flex items-center gap-3">
+                            <div class="flex-1">
+                                <label class="block text-xs font-medium text-earth-muted dark:text-gray-400 mb-1">Min</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-earth-muted font-bold">$</span>
+                                    <input type="number" name="min_price" value="{{ min_price }}" min="0" step="1"
+                                        class="w-full pl-6 pr-2 py-2 text-sm border border-earth-border dark:border-white/10 rounded bg-white dark:bg-white/5 focus:ring-0 focus:border-primary text-earth-dark dark:text-white"
+                                        placeholder="0">
+                                </div>
+                            </div>
+                            <span class="text-earth-muted font-medium mt-6">-</span>
+                            <div class="flex-1">
+                                <label class="block text-xs font-medium text-earth-muted dark:text-gray-400 mb-1">Max</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-earth-muted font-bold">$</span>
+                                    <input type="number" name="max_price" value="{{ max_price }}" min="0" step="1"
+                                        class="w-full pl-6 pr-2 py-2 text-sm border border-earth-border dark:border-white/10 rounded bg-white dark:bg-white/5 focus:ring-0 focus:border-primary text-earth-dark dark:text-white"
+                                        placeholder="500">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit"
+                            class="w-full px-4 py-2 bg-primary hover:bg-primary/90 text-white font-bold text-sm rounded-lg transition-colors">
+                            Apply Filter
+                        </button>
+                    </form>
+                </div>
+            </aside>
+            <div class="flex-1">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <p class="text-sm text-earth-muted dark:text-gray-400">Showing <span
+                            class="text-earth-dark dark:text-white font-bold">{{ total_products }}</span> result{{ total_products|pluralize }}</p>
+                    <form method="GET" action="{% url 'store:product_listing' %}">
+                        <div class="flex items-center gap-3">
+                            <label class="text-sm text-earth-muted dark:text-gray-400">Sort by:</label>
+                            <select name="sort" onchange="this.form.submit()"
+                                class="bg-transparent border-none py-0 pl-0 pr-8 text-sm font-bold text-earth-dark dark:text-white focus:ring-0 cursor-pointer">
+                                <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest Arrivals</option>
+                                <option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                                <option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                                <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Name: A-Z</option>
+                                <option value="featured" {% if sort_by == 'featured' %}selected{% endif %}>Featured</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+                    {% if products %}
+                    {% for product in products %}
+                    <div class="group flex flex-col gap-3">
+                        <a href="{% url 'store:product_detail' product.id %}"
+                            class="relative w-full aspect-[4/5] overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800">
+                            {% if product.main_image %}
+                            <div class="h-full w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                                style="background-image: url('{{ product.main_image.url }}');"></div>
+                            {% else %}
+                            <div class="h-full w-full flex items-center justify-center bg-gradient-to-br from-earth-light to-earth-border transition-transform duration-700 group-hover:scale-105">
+                                <span class="material-symbols-outlined text-earth-muted text-6xl">image</span>
+                            </div>
+                            {% endif %}
+                        </a>
+                        <div class="space-y-1">
+                            <p class="text-xs font-medium text-earth-muted dark:text-gray-400">{{ product.category.name|default:"Ceramics" }}</p>
+                            <a href="{% url 'store:product_detail' product.id %}">
+                                <h3 class="text-lg font-bold text-earth-dark dark:text-white leading-tight group-hover:text-primary transition-colors">
+                                    {{ product.name }}</h3>
+                            </a>
+                            <div class="flex items-baseline gap-2">
+                                <p class="text-sm font-bold text-earth-dark dark:text-gray-200">${{ product.price }}</p>
+                                {% if product.compare_at_price %}
+                                <p class="text-xs text-earth-muted line-through">${{ product.compare_at_price }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="mt-20 border-t border-earth-border dark:border-white/10 bg-white dark:bg-black/20">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-sm text-earth-muted dark:text-gray-500">© 2023 Ceramic Shop. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

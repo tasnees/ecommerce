@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Our Story - Pottery Marketplace</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d47311",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2c241b",
+                        "text-main-light": "#1b140d",
+                        "text-main-dark": "#fcfaf8",
+                        "text-sub-light": "#9a734c",
+                        "text-sub-dark": "#d1bfae",
+                        "border-light": "#e7dbcf",
+                        "border-dark": "#4a3b2f",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar hiding for horizontal scroll areas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-text-main-light dark:text-text-main-dark antialiased transition-colors duration-200">
+    <div
+        class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+        <!-- TopAppBar -->
+        <header
+            class="sticky top-0 z-50 flex items-center justify-between bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm p-4 border-b border-border-light dark:border-border-dark transition-colors">
+            <a href="/"
+                class="flex size-10 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors group">
+                <span
+                    class="material-symbols-outlined text-text-main-light dark:text-text-main-dark group-hover:scale-110 transition-transform">arrow_back</span>
+            </a>
+            <h1 class="text-lg font-bold tracking-tight text-center">Our Story</h1>
+            <div class="size-10"></div> <!-- Spacer for alignment -->
+        </header>
+        <!-- HeroSection -->
+        <section class="relative w-full h-[65vh] overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                data-alt="Close up of artisan hands shaping clay on a pottery wheel"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAb7SLnjPPSVJLY-X-YAo0PgSTuZt6ICE36gJ3ZlCRs4ihPa9JcZALH5YJ3RVKXa_Qju2Ri7w2D_kyL-37XI5H5Ct2Qg6SQ0Rz1PQ9AJ3liaEl1m6lcoWTL1GmJ8syRUV0Xu3cigQdm6o7s8cFcv9k7EIQQ694lsWxsCrpKJ4qsuG6o_-vadKkyPxlYNIx8-G2hC5VB57xg8KxB-qLvuWeA8Nm933-mEpvgqa2kEuCCxEx3UJGzi3BmepASzM5EkczPh-_23ke5YY7S");'>
+                <!-- Gradient Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80"></div>
+            </div>
+            <div class="absolute inset-0 flex flex-col justify-end p-6 pb-12 text-center">
+                <span
+                    class="mb-3 inline-block font-display text-sm font-bold tracking-widest text-primary uppercase drop-shadow-md">Est.
+                    2020</span>
+                <h2 class="mb-4 text-4xl font-extrabold leading-tight tracking-tight text-white drop-shadow-lg">
+                    Crafting <br />Connection
+                </h2>
+                <p
+                    class="mb-6 text-base font-medium leading-relaxed text-white/90 max-w-[320px] mx-auto drop-shadow-md">
+                    From the earth to your home. We are a collective of creators dedicated to the art of pottery.
+                </p>
+                <div class="animate-bounce mt-2">
+                    <span class="material-symbols-outlined text-white text-3xl">keyboard_arrow_down</span>
+                </div>
+            </div>
+        </section>
+        <!-- Mission Section -->
+        <section class="flex flex-col gap-4 px-5 py-10 bg-surface-light dark:bg-surface-dark transition-colors">
+            <div class="flex items-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-primary text-2xl">spa</span>
+                <h3 class="text-xl font-bold tracking-tight text-text-main-light dark:text-text-main-dark">Our Mission
+                </h3>
+            </div>
+            <p class="text-lg font-medium leading-relaxed text-text-sub-light dark:text-text-sub-dark">
+                We believe in slowing down consumption and celebrating the unique imperfections of handmade goods.
+            </p>
+            <div class="mt-6 p-6 rounded-2xl bg-primary/10 border border-primary/20">
+                <blockquote class="relative">
+                    <span class="absolute -top-4 -left-2 text-6xl text-primary/20 font-serif leading-none">“</span>
+                    <p
+                        class="relative z-10 text-base italic font-medium leading-relaxed text-text-main-light dark:text-text-main-dark pt-2">
+                        Every piece tells a story. When you hold a handmade mug, you're holding a moment in time from
+                        the artist's life.
+                    </p>
+                    <footer class="mt-4 flex items-center gap-3">
+                        <div class="size-10 rounded-full bg-cover bg-center"
+                            data-alt="Portrait of the founder smiling naturally"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD6bUw99Jc_OMX36aPFrZOj9fHFwB1xZGjbdEA2RV1BUTQRWLRvGTXVhIlZqmj_ZzMDa4hY858tqyfA1FZakjQLRH3WVLTC6OR_C07GmvDMs96dVy-e9cQgFDWM898TrpBdaGs0q2yUd_GmvHcXyqjNxMmue7ckk8UIjlb8bv7iOC0E-Snx5BhyEXN1iWfZmW6qSKPTMzOutTwx9o7Wy9fudzHqqjLIgbIUWVVFfjH8TRDLSAPJgSVH31xSeU1egtZyQne26PS_dVGT");'>
+                        </div>
+                        <div class="flex flex-col">
+                            <cite
+                                class="not-italic text-sm font-bold text-text-main-light dark:text-text-main-dark">Sarah
+                                Jenkins</cite>
+                            <span
+                                class="text-xs text-text-sub-light dark:text-text-sub-dark uppercase tracking-wide">Co-Founder</span>
+                        </div>
+                    </footer>
+                </blockquote>
+            </div>
+        </section>
+        <!-- Process Grid (Visuals) -->
+        <section class="py-10 px-5">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold tracking-tight text-text-main-light dark:text-text-main-dark">The Process
+                </h3>
+                <span class="text-xs font-bold text-primary uppercase tracking-wider">Artistry</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 h-96">
+                <div class="col-span-1 row-span-2 relative rounded-2xl overflow-hidden group">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                        data-alt="Vertical image of raw clay being wedged on a wooden table"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDCVVheoE20GsFNxyIDqAULO3gkuECy1jaqyW3m21bvdJZ4t4xPbsTJgxBZd_8pUL_EaqQtUReIoCglv59n0QZ9thoPjgYJiYcEi-OO3uJ4ZyQTKHNqH6jo6A8k0awFj_0SNdhfhB1DDspB2FvppCeUdbw86kySgAWni3yeQl7jUn7LPcUm_U5iguenjJCgoJAlvEyOSNxX88PPRgNmn-bTHLU5dAEYYHNLoanmQiXzJ16xSlwyR30dKDCMeg5FLOVwEV_vJU6DdUIe");'>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                        <p class="text-white text-sm font-bold">Wedging</p>
+                    </div>
+                </div>
+                <div class="col-span-1 h-full relative rounded-2xl overflow-hidden group">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                        data-alt="Close up of pottery trimming tools"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBNN_-HaKX9vGeUKxqqXQGXD2dze_bpV79sLSCnvMBJpCD6kRnbQIDS-Ilo3z3FlQ9-mboxkxve0mgyVa-e_v4eKL4Kp6s60HXw8ZCahnZ7g-Ipsynimpab_fXpDETmYptFiBVN4P--FHGEk512TDhR2RCHP-6Ulg5KdRxhcrpsY2D1gzR3-MzKzcHjMF8N3qDH3pR0yQDn-G5cbn90BR4h1i5-S-Y0moIP1sxoIJH_3ksnylkOsvafs6Y2vcDhsow8SPc5jW2kfMZr");'>
+                    </div>
+                </div>
+                <div class="col-span-1 h-full relative rounded-2xl overflow-hidden group">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                        data-alt="Shelves full of drying ceramic bowls and vases"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCqhFjPcCkwZFpxS5g5FGOtEoJIRrrrTiq7fBG52--YTuFbvsalYpsNkudZEJi_M3CX7XUGrLMPmJys2TrMVqIBjfwXVb-oY9iTgmdp2Z3F85YJv0cDLgXs6ztx_tzFoRxFKkjR-WBtolKcsDA90EYw_3kDzTPNno9NPHOINt7LXvGArTds0ZcgT8XCNP04lwHpqhsbEgszwXvOo5b7CSYB1dNHFia8zzfmjWJYOIEdQn8B7rQzWwQjPahPpOA20ZXKvxlfUbi6pOlh");'>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                        <p class="text-white text-sm font-bold">Drying</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Timeline -->
+        <section class="py-10 bg-surface-light dark:bg-surface-dark px-4 transition-colors">
+            <h3 class="text-xl font-bold tracking-tight text-text-main-light dark:text-text-main-dark mb-8 pl-1">Our
+                Journey</h3>
+            <div class="grid grid-cols-[40px_1fr] gap-x-4">
+                <!-- Item 1 -->
+                <div class="flex flex-col items-center gap-1 pt-1">
+                    <div class="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <span class="material-symbols-outlined text-lg">potted_plant</span>
+                    </div>
+                    <div class="w-[2px] bg-border-light dark:bg-border-dark h-full grow min-h-[40px]"></div>
+                </div>
+                <div class="pb-8">
+                    <p class="text-text-main-light dark:text-text-main-dark text-lg font-bold">Founded in 2020</p>
+                    <p class="text-text-sub-light dark:text-text-sub-dark text-sm leading-normal">
+                        Started in a small garage with just one wheel and a dream to connect local potters.
+                    </p>
+                </div>
+                <!-- Item 2 -->
+                <div class="flex flex-col items-center gap-1">
+                    <div class="w-[2px] bg-border-light dark:bg-border-dark h-3"></div>
+                    <div class="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <span class="material-symbols-outlined text-lg">handshake</span>
+                    </div>
+                    <div class="w-[2px] bg-border-light dark:bg-border-dark h-full grow min-h-[40px]"></div>
+                </div>
+                <div class="pb-8 pt-3">
+                    <p class="text-text-main-light dark:text-text-main-dark text-lg font-bold">First 100 Artisans</p>
+                    <p class="text-text-sub-light dark:text-text-sub-dark text-sm leading-normal">
+                        Our family grew as we welcomed creators from across the Pacific Northwest.
+                    </p>
+                </div>
+                <!-- Item 3 -->
+                <div class="flex flex-col items-center gap-1">
+                    <div class="w-[2px] bg-border-light dark:bg-border-dark h-3"></div>
+                    <div class="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <span class="material-symbols-outlined text-lg">public</span>
+                    </div>
+                    <div class="w-[2px] bg-border-light dark:bg-border-dark h-full grow min-h-[40px]"></div>
+                </div>
+                <div class="pb-8 pt-3">
+                    <p class="text-text-main-light dark:text-text-main-dark text-lg font-bold">Global Shipping</p>
+                    <p class="text-text-sub-light dark:text-text-sub-dark text-sm leading-normal">
+                        We figured out how to ship fragile items safely to anywhere in the world.
+                    </p>
+                </div>
+                <!-- Item 4 -->
+                <div class="flex flex-col items-center gap-1">
+                    <div class="w-[2px] bg-border-light dark:bg-border-dark h-3"></div>
+                    <div class="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <span class="material-symbols-outlined text-lg">storefront</span>
+                    </div>
+                </div>
+                <div class="pt-3">
+                    <p class="text-text-main-light dark:text-text-main-dark text-lg font-bold">Community Studio</p>
+                    <p class="text-text-sub-light dark:text-text-sub-dark text-sm leading-normal">
+                        Opening our first physical space for workshops and local pickups.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- Meet the Artisans (Carousel) -->
+        <section class="py-10 pl-5 overflow-hidden">
+            <div class="flex items-center justify-between mb-6 pr-5">
+                <h3 class="text-xl font-bold tracking-tight text-text-main-light dark:text-text-main-dark">Meet the
+                    Makers</h3>
+                <a class="text-sm font-bold text-primary hover:underline" href="/products/">View All</a>
+            </div>
+            <!-- Horizontal Scroll Container -->
+            <div class="flex gap-4 overflow-x-auto pb-4 snap-x no-scrollbar pr-5">
+                <!-- Artisan Card 1 -->
+                <div class="min-w-[200px] snap-center flex flex-col gap-3">
+                    <div class="aspect-[4/5] w-full rounded-xl bg-cover bg-center shadow-md relative overflow-hidden"
+                        data-alt="Artisan shaping a vase with focused expression"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBJWqo6lONWbgbwl9j6AdY2d6L2VKtnc_3w7ogEz-lIBAi0iNUQ3R2c1QAcFLgEcVGTdy6EnxOmmjIWhViyesG7N21QcG3u0hGH4Qpzlkr0nHdsm9xYhz54PLTD_ddweHZPoBem2cm0KYN1wzh05-6Z5j5NQCcZNTUyr1bAqDIxM0R3RA7yor82PyuEzhjITOjtqZro6Kgto-WUGIg1EEkN1JwRkVoQwY7UQkWyObI2FAk3usgIqyCjIRQV75i_aNmBWdu5jSp5n2en");'>
+                        <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+                            <p class="text-white text-xs font-medium opacity-90">Portland, OR</p>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-bold text-text-main-light dark:text-text-main-dark">Elena R.</p>
+                        <p class="text-xs text-text-sub-light dark:text-text-sub-dark">Minimalist Vases</p>
+                    </div>
+                </div>
+                <!-- Artisan Card 2 -->
+                <div class="min-w-[200px] snap-center flex flex-col gap-3">
+                    <div class="aspect-[4/5] w-full rounded-xl bg-cover bg-center shadow-md relative overflow-hidden"
+                        data-alt="Smiling artisan holding a finished bowl"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB3zke91wUEwO1kMduIAtn918dSeclj7GZu0NnHrOsDF7UFNdW0qj_-nuHs9IqDZW_cs6C3ygSxjGIOxEDbm13JeFxRMwUFFIc8jjkiSFbfee0jsWF2bWZCPcKqQyi_HoY5YTr62P4aIhETWxrMYRMM1nqz7CUnKr5GV6g2YJGnNwNidsF68leXg24YDJCBLkUAPuinCdmJjpl_Sky0EsO1DVnXrHbIyhNwyRj4VmvcPZEt0dT9tudXE_N6MB-by3CTBbhZqs3oU6hm");'>
+                        <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+                            <p class="text-white text-xs font-medium opacity-90">Austin, TX</p>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-bold text-text-main-light dark:text-text-main-dark">Marcus T.</p>
+                        <p class="text-xs text-text-sub-light dark:text-text-sub-dark">Textured Tableware</p>
+                    </div>
+                </div>
+                <!-- Artisan Card 3 -->
+                <div class="min-w-[200px] snap-center flex flex-col gap-3">
+                    <div class="aspect-[4/5] w-full rounded-xl bg-cover bg-center shadow-md relative overflow-hidden"
+                        data-alt="Artisan painting details on a ceramic plate"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCdX7cwTuRAE0PqXr7hEOJPxaMmstxvYMli3G4KE6Vwb1ZAQYbQAkCG6xDLf92ditO3S9kZlkaRN3--SsKQ1kUnD0zhC5ppopCzmTMp52C6ZJeJ-HpluFFDDpM1qy3VHuQasrvn4iJ88mxqgUm7pXBWth4WMlDwFJfbLhsI8R6Vk_n_yp9HRRoFvr45gozzdK32EUAMBBftthZQf2QiIx0j_hxCik6i_hEJauYeOyQd7ogHkhBlFYFz8fPn2XIZ582990xSgXBEXlPE");'>
+                        <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+                            <p class="text-white text-xs font-medium opacity-90">Kyoto, JP</p>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-bold text-text-main-light dark:text-text-main-dark">Yuki S.</p>
+                        <p class="text-xs text-text-sub-light dark:text-text-sub-dark">Traditional Glazing</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CTA Section -->
+        <section
+            class="px-5 pt-4 pb-12 flex flex-col items-center text-center bg-background-light dark:bg-background-dark">
+            <div class="mb-6 size-16 rounded-full bg-primary/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-3xl text-primary">local_mall</span>
+            </div>
+            <h2 class="text-2xl font-bold text-text-main-light dark:text-text-main-dark mb-3">Bring the story home</h2>
+            <p class="text-text-sub-light dark:text-text-sub-dark mb-8 max-w-xs">
+                Explore our curated collection of handmade ceramics from artisans around the globe.
+            </p>
+            <a href="/products/"
+                class="w-full max-w-sm rounded-xl bg-primary py-4 px-6 text-base font-bold text-white shadow-lg shadow-primary/30 transition-all hover:bg-primary/90 hover:shadow-xl active:scale-95 text-center">
+                Shop the Collection
+            </a>
+        </section>
+        <!-- Bottom Safe Area Spacer -->
+        <div class="h-6 w-full"></div>
+    </div>
+    <!-- Toggle Dark Mode Script (Simulated) -->
+    <script>
+        // Check system preference or default to light
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+{% load static %}
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Shopping Bag | Clay & Co.</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d47311",
+                        "primary-dark": "#b05d0e",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-light": "#f3ede7",
+                        "surface-dark": "#362b22",
+                        "text-main-light": "#1b140d",
+                        "text-main-dark": "#f8f7f6",
+                        "text-sub-light": "#9a734c",
+                        "text-sub-dark": "#d6bba0",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"],
+                        "sans": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        body {
+            min-height: 100vh;
+        }
+
+        .cart-item-image {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cart-item-row:hover .cart-item-image {
+            transform: scale(1.05);
+        }
+
+        .premium-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-[#1a120b] min-h-screen font-display antialiased transition-colors duration-200 flex flex-col">
+    <!-- Header (Synced with Journal) -->
+    <header
+        class="sticky top-0 z-50 w-full bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="{% url 'store:home' %}" class="flex items-center gap-2 cursor-pointer">
+                <span class="material-symbols-outlined text-3xl text-primary">manufacturing</span>
+                <h1 class="text-text-main-light dark:text-text-main-dark text-2xl font-bold tracking-tight">Clay &amp;
+                    Co.</h1>
+            </a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-text-main-light dark:text-text-main-dark font-sans font-medium text-sm hover:text-primary transition-colors"
+                    href="{% url 'store:product_listing' %}">Shop</a>
+                <a class="text-text-main-light dark:text-text-main-dark font-sans font-medium text-sm hover:text-primary transition-colors"
+                    href="{% static 'journal.html' %}">Journal</a>
+                <a class="text-text-main-light dark:text-text-main-dark font-sans font-medium text-sm hover:text-primary transition-colors"
+                    href="{% url 'store:product_listing' %}">Artisans</a>
+                <a class="text-text-main-light dark:text-text-main-dark font-sans font-medium text-sm hover:text-primary transition-colors"
+                    href="{% static 'ourstory.html' %}">About</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button
+                    class="p-2 text-text-main-light dark:text-text-main-dark hover:bg-stone-100 dark:hover:bg-stone-800 rounded-full transition-colors">
+                    <span class="material-symbols-outlined text-[22px]">search</span>
+                </button>
+                <a href="{% url 'store:wishlist' %}"
+                    class="hidden sm:block p-2 text-text-main-light dark:text-text-main-dark hover:bg-stone-100 dark:hover:bg-stone-800 rounded-full transition-colors">
+                    <span class="material-symbols-outlined text-[22px]">favorite</span>
+                </a>
+                <a href="{% url 'store:cart' %}"
+                    class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors relative">
+                    <span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+                    {% if cart_items %}
+                    <span class="absolute top-1 right-1 size-2 bg-primary rounded-full animate-ping"></span>
+                    <span class="absolute top-1 right-1 size-2 bg-primary rounded-full"></span>
+                    {% endif %}
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-7xl mx-auto px-6 py-12">
+        <div class="flex flex-col gap-2 mb-10">
+            <div class="flex items-center gap-2 text-text-sub-light dark:text-text-sub-dark text-sm font-sans mb-1">
+                <a href="{% url 'store:home' %}" class="hover:text-primary transition-colors">Home</a>
+                <span class="material-symbols-outlined text-xs">chevron_right</span>
+                <span>Shopping Bag</span>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-semibold text-text-main-light dark:text-text-main-dark">Your Shopping
+                Bag <span class="text-text-sub-light font-normal italic text-2xl ml-4">({{ cart_items.count }})</span>
+            </h2>
+        </div>
+
+        <div class="lg:grid lg:grid-cols-12 lg:gap-16">
+            <!-- Cart Items -->
+            <div class="lg:col-span-8 space-y-8">
+                {% if cart_items %}
+                <div class="flex flex-col gap-8">
+                    {% for item in cart_items %}
+                    <div data-price="{{ item.product.price }}"
+                        class="cart-item-row group flex flex-col sm:flex-row gap-6 pb-8 border-b border-stone-200 dark:border-stone-800 transition-all duration-300">
+                        <div
+                            class="relative w-full sm:w-40 aspect-square overflow-hidden rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm">
+                            {% if item.product.main_image %}
+                            <img src="{{ item.product.main_image.url }}" alt="{{ item.product.name }}"
+                                class="cart-item-image w-full h-full object-cover">
+                            {% else %}
+                            <div class="w-full h-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-4xl text-stone-300">image</span>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div class="flex justify-between items-start gap-4">
+                                <div>
+                                    <h3
+                                        class="text-2xl font-semibold text-text-main-light dark:text-text-main-dark mb-1 group-hover:text-primary transition-colors">
+                                        {{ item.product.name }}
+                                    </h3>
+                                    <p
+                                        class="text-text-sub-light dark:text-text-sub-dark font-sans text-sm flex items-center gap-2 uppercase tracking-wide">
+                                        <span>{{ item.product.material }}</span>
+                                        <span class="size-1 bg-stone-300 rounded-full"></span>
+                                        <span>{{ item.product.glaze_type }}</span>
+                                    </p>
+                                </div>
+                                <p
+                                    class="text-xl font-bold text-text-main-light dark:text-text-main-dark font-sans tracking-tight">
+                                    ${{ item.product.price }}
+                                </p>
+                            </div>
+
+                            <div class="flex items-center justify-between mt-6">
+                                <div
+                                    class="flex items-center bg-white dark:bg-stone-800 rounded-full border border-stone-200 dark:border-stone-700 p-1 shadow-sm">
+                                    <button
+                                        class="qty-btn size-9 flex items-center justify-center rounded-full text-stone-500 hover:bg-stone-50 dark:hover:bg-stone-700 transition-colors"
+                                        data-action="decrease">
+                                        <span class="material-symbols-outlined text-lg">remove</span>
+                                    </button>
+                                    <span
+                                        class="qty-val w-10 text-center font-bold font-sans text-sm text-text-main-light dark:text-text-main-dark">
+                                        {{ item.quantity }}
+                                    </span>
+                                    <button
+                                        class="qty-btn size-9 flex items-center justify-center rounded-full text-stone-500 hover:bg-stone-50 dark:hover:bg-stone-700 transition-colors"
+                                        data-action="increase">
+                                        <span class="material-symbols-outlined text-lg">add</span>
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center gap-6">
+                                    <div class="text-right hidden sm:block">
+                                        <p class="text-xs text-text-sub-light font-sans uppercase mb-1">Item Total</p>
+                                        <p
+                                            class="item-total text-lg font-bold text-text-main-light dark:text-text-main-dark font-sans">
+                                            ${{ item.total_price }}
+                                        </p>
+                                    </div>
+                                    <a href="{% url 'store:remove_from_cart' item.product.id %}"
+                                        class="size-10 flex items-center justify-center rounded-full border border-stone-200 dark:border-stone-700 text-stone-400 hover:text-red-500 hover:border-red-100 hover:bg-red-50 transition-all duration-300">
+                                        <span class="material-symbols-outlined text-xl">delete</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div
+                    class="py-32 text-center bg-surface-light/30 dark:bg-surface-dark/30 rounded-3xl border-2 border-dashed border-stone-200 dark:border-stone-800">
+                    <span class="material-symbols-outlined text-7xl text-stone-200 mb-6 block">shopping_basket</span>
+                    <h3 class="text-2xl font-semibold text-text-main-light dark:text-text-main-dark mb-4">Your bag is
+                        empty</h3>
+                    <p class="text-text-sub-light dark:text-text-sub-dark max-w-xs mx-auto mb-8 font-sans">Looks like
+                        you haven't added any of our handcrafted ceramics to your bag yet.</p>
+                    <a href="{% url 'store:product_listing' %}"
+                        class="inline-flex items-center gap-2 px-8 py-4 bg-text-main-light dark:bg-white text-white dark:text-black rounded-xl font-bold font-sans hover:shadow-xl transition-all active:scale-95">
+                        Start Shopping <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+                {% endif %}
+
+                <div class="pt-8">
+                    <a href="{% url 'store:product_listing' %}"
+                        class="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                        <span>Continue Shopping</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="lg:col-span-4 mt-12 lg:mt-0">
+                <div class="sticky top-28 space-y-6">
+                    <div
+                        class="bg-white dark:bg-surface-dark rounded-3xl p-8 shadow-xl shadow-stone-200/50 dark:shadow-none border border-stone-100 dark:border-stone-800 overflow-hidden relative">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl">
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-text-main-light dark:text-text-main-dark mb-8">Order Summary
+                        </h3>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex justify-between items-center text-sm font-sans">
+                                <span class="text-text-sub-light">Subtotal</span>
+                                <span id="subtotal">${{ cart_total }}</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm font-sans">
+                                <span class="text-text-sub-light">Shipping</span>
+                                <span class="text-green-600 font-bold uppercase tracking-wide text-xs">Calculated at
+                                    checkout</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm font-sans">
+                                <span class="text-text-sub-light">Tax Estimate</span>
+                                <span id="tax"
+                                    class="font-bold text-text-main-light dark:text-text-main-dark">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 border-t border-stone-100 dark:border-stone-700 mb-8">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <p class="text-xs text-text-sub-light uppercase font-bold tracking-widest mb-1">
+                                        Total Amount</p>
+                                    <h4 id="total-main"
+                                        class="text-4xl font-bold text-text-main-light dark:text-text-main-dark font-sans">
+                                        ${{ cart_total }}</h4>
+                                </div>
+                                <span class="text-xs text-text-sub-light font-sans font-bold">USD</span>
+                            </div>
+                        </div>
+
+                        <a href="{% url 'store:checkout' %}"
+                            class="flex w-full items-center justify-between px-2 py-2 pr-6 bg-primary hover:bg-primary-dark text-white rounded-2xl shadow-lg shadow-primary/20 transition-all transform active:scale-[0.98] group">
+                            <div class="size-12 rounded-xl bg-white/20 flex items-center justify-center">
+                                <span
+                                    class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                            <span class="flex-1 text-center font-bold text-lg font-sans">Checkout</span>
+                        </a>
+
+                        <div class="mt-8 flex flex-col items-center gap-4">
+                            <div class="flex items-center gap-3 opacity-40 grayscale">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg"
+                                    class="h-3" alt="Visa">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"
+                                    class="h-6" alt="Mastercard">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" class="h-4"
+                                    alt="Paypal">
+                            </div>
+                            <p
+                                class="text-[10px] text-text-sub-light font-sans text-center uppercase tracking-widest leading-relaxed">
+                                Secure Encrypted Transaction <br> 100% Satisfaction Guaranteed
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-surface-light dark:bg-stone-800/50 rounded-2xl p-6 border border-stone-200/50 dark:border-stone-700/50">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-text-sub-light mb-3">Promo
+                            Code</label>
+                        <div class="flex gap-2">
+                            <input type="text" placeholder="Enter code"
+                                class="flex-1 bg-white dark:bg-stone-800 border-stone-200 dark:border-stone-700 rounded-xl text-sm px-4 focus:ring-primary focus:border-primary">
+                            <button
+                                class="px-4 py-2 bg-stone-200 dark:bg-stone-700 text-text-main-light dark:text-white rounded-xl text-sm font-bold hover:bg-stone-300 transition-colors">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (Synced with Journal) -->
+    <footer class="bg-surface-light dark:bg-[#150f09] border-t border-stone-200 dark:border-stone-800 pt-16 pb-8 mt-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-1 flex flex-col gap-4">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-2xl text-primary">manufacturing</span>
+                        <span class="text-lg font-bold text-text-main-light dark:text-text-main-dark">Clay &amp;
+                            Co.</span>
+                    </div>
+                    <p class="text-stone-500 text-sm font-sans leading-relaxed">
+                        Celebrating the art of ceramics and the hands that shape them. A marketplace and journal for
+                        modern pottery lovers.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-text-main-light dark:text-text-main-dark mb-4">Shop</h4>
+                    <ul class="flex flex-col gap-2 text-sm text-stone-500 font-sans">
+                        <li><a class="hover:text-primary transition-colors" href="{% url 'store:product_listing' %}">New
+                                Arrivals</a></li>
+                        <li><a class="hover:text-primary transition-colors"
+                                href="{% url 'store:product_listing' %}">Tableware</a></li>
+                        <li><a class="hover:text-primary transition-colors"
+                                href="{% url 'store:product_listing' %}">Vases</a></li>
+                        <li><a class="hover:text-primary transition-colors"
+                                href="{% url 'store:product_listing' %}">Artists</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-text-main-light dark:text-text-main-dark mb-4">Journal</h4>
+                    <ul class="flex flex-col gap-2 text-sm text-stone-500 font-sans">
+                        <li><a class="hover:text-primary transition-colors" href="{% static 'journal.html' %}">Studio
+                                Tours</a></li>
+                        <li><a class="hover:text-primary transition-colors"
+                                href="{% static 'journal.html' %}">Techniques</a></li>
+                        <li><a class="hover:text-primary transition-colors"
+                                href="{% static 'journal.html' %}">History</a></li>
+                        <li><a class="hover:text-primary transition-colors"
+                                href="{% static 'journal.html' %}">Events</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-text-main-light dark:text-text-main-dark mb-4">Connect</h4>
+                    <div class="flex gap-4">
+                        <a class="text-stone-400 hover:text-primary transition-colors" href="#">Instagram</a>
+                        <a class="text-stone-400 hover:text-primary transition-colors" href="#">Twitter</a>
+                        <a class="text-stone-400 hover:text-primary transition-colors" href="#">Pinterest</a>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="border-t border-stone-200 dark:border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-stone-400 text-xs font-sans">© 2023 Clay &amp; Co. All rights reserved.</p>
+                <div class="flex gap-6 text-xs text-stone-400 font-sans">
+                    <a class="hover:text-text-main-light dark:hover:text-text-main-dark"
+                        href="{% static 'policy.html' %}">Privacy Policy</a>
+                    <a class="hover:text-text-main-light dark:hover:text-text-main-dark"
+                        href="{% static 'termsofservice.html' %}">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const updateSummary = () => {
+                let subtotal = 0;
+                document.querySelectorAll('.cart-item-row').forEach(row => {
+                    const price = parseFloat(row.dataset.price);
+                    const qty = parseInt(row.querySelector('.qty-val').textContent);
+                    const itemTotal = price * qty;
+                    row.querySelector('.item-total').textContent = `$${itemTotal.toFixed(2)}`;
+                    subtotal += itemTotal;
+                });
+
+                document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+                document.getElementById('total-main').textContent = `$${subtotal.toFixed(2)}`;
+            };
+
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+
+            const updateQuantityInDatabase = async (productId, quantity) => {
+                try {
+                    const csrftoken = getCookie('csrftoken');
+                    const response = await fetch(`/cart/update/${productId}/`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': csrftoken
+                        },
+                        body: JSON.stringify({ quantity })
+                    });
+
+                    if (!response.ok) {
+                        console.error('Failed to update quantity');
+                    }
+                } catch (error) {
+                    console.error('Error updating quantity:', error);
+                }
+            };
+
+            document.querySelectorAll('.qty-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const row = btn.closest('.cart-item-row');
+                    const qtySpan = row.querySelector('.qty-val');
+                    let qty = parseInt(qtySpan.textContent);
+                    const productId = row.querySelector('a[href*="remove"]').href.match(/\/(\d+)\/$/)[1];
+
+                    if (btn.dataset.action === 'increase') {
+                        qty++;
+                    } else if (btn.dataset.action === 'decrease' && qty > 1) {
+                        qty--;
+                    }
+
+                    qtySpan.textContent = qty;
+                    updateSummary();
+                    updateQuantityInDatabase(productId, qty);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

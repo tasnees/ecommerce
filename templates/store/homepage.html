@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ceramic &amp; Co.</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eead2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221c10",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2d261a",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#1b170d] dark:text-[#f3efe7] antialiased pb-24">
+    <!-- Sticky Header -->
+    <header
+        class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-black/5 dark:border-white/5">
+        <div class="flex items-center p-4 justify-between">
+            <button
+                class="flex size-10 items-center justify-center text-[#1b170d] dark:text-white rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <h1 class="text-[#1b170d] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Ceramic &amp;
+                Co.</h1>
+            <div class="flex items-center gap-2">
+                <a href="{% url 'store:cart' %}"
+                    class="flex size-10 items-center justify-center text-[#1b170d] dark:text-white rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition relative">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                    <span
+                        class="absolute top-2 right-2 size-2 bg-primary rounded-full ring-2 ring-background-light dark:ring-background-dark"></span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="max-w-7xl mx-auto px-4 mt-4">
+        {% for message in messages %}
+        <div
+            class="p-4 rounded-xl {% if message.tags == 'success' %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %} mb-4 flex justify-between items-center shadow-sm">
+            <span class="font-medium text-sm">{{ message }}</span>
+            <button onclick="this.parentElement.remove()" class="material-symbols-outlined text-sm">close</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <main class="flex flex-col gap-6">
+        <!-- Hero Section -->
+        <div class="px-4 pt-2">
+            <div class="relative flex min-h-[420px] w-full flex-col items-center justify-end overflow-hidden rounded-2xl bg-cover bg-center p-6 text-center shadow-sm"
+                data-alt="Hands shaping clay on a pottery wheel with warm lighting"
+                style='background-image: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 50%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAxeU5xJCa8jOpVHb4q9AVpyAI1X7C2aOBprB26mDY2IN2Gy0uY_59Elunf5yBH3IREjLp6U0UAjIT0bmvY0RoKbl_HKrXn106njP_gNBu0MoKpqm8D9Z-dc2jPLE3P_53DSz06CnvE2zFF7J9AXwko7pUlCoS-QOQnnMBUgIyCknvQqaRi7EY7U89dGktM-PXcDUv68h-kEbQUYSmRZaXOE8sQJTacQojtDT6w2ed3cfZi2YSBhlvyW6HfjCBHmI8friy1yx7EJcek");'>
+                <div class="flex flex-col gap-3 max-w-md relative z-10">
+                    <h2 class="text-white text-4xl font-black leading-[1.1] tracking-[-0.02em] drop-shadow-sm">
+                        Handcrafted <br /> Earth &amp; Soul
+                    </h2>
+                    <p class="text-white/90 text-sm font-medium leading-relaxed mb-2">
+                        Discover unique, small-batch pottery for your home.
+                    </p>
+                    <a href="{% url 'store:product_listing' %}"
+                        class="flex w-full items-center justify-center rounded-xl h-12 bg-primary text-[#1b170d] text-base font-bold tracking-[0.015em] hover:bg-primary/90 active:scale-95 transition-all shadow-lg shadow-primary/20">
+                        Shop Collection
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Categories Chips -->
+        <div class="w-full overflow-x-auto no-scrollbar pl-4 pr-4">
+            <div class="flex gap-3 min-w-max">
+                <a href="{% url 'store:product_listing' %}"
+                    class="flex h-10 items-center justify-center px-5 rounded-full bg-[#1b170d] dark:bg-white text-white dark:text-[#1b170d] text-sm font-semibold transition">
+                    All
+                </a>
+                <a href="{% url 'store:product_listing' %}?category=vases"
+                    class="flex h-10 items-center justify-center px-5 rounded-full bg-white dark:bg-surface-dark border border-black/5 dark:border-white/10 text-[#1b170d] dark:text-white text-sm font-medium whitespace-nowrap transition hover:bg-black/5 dark:hover:bg-white/5">
+                    Vases
+                </a>
+                <a href="{% url 'store:product_listing' %}?category=mugs"
+                    class="flex h-10 items-center justify-center px-5 rounded-full bg-white dark:bg-surface-dark border border-black/5 dark:border-white/10 text-[#1b170d] dark:text-white text-sm font-medium whitespace-nowrap transition hover:bg-black/5 dark:hover:bg-white/5">
+                    Mugs
+                </a>
+                <a href="{% url 'store:product_listing' %}?category=planters"
+                    class="flex h-10 items-center justify-center px-5 rounded-full bg-white dark:bg-surface-dark border border-black/5 dark:border-white/10 text-[#1b170d] dark:text-white text-sm font-medium whitespace-nowrap transition hover:bg-black/5 dark:hover:bg-white/5">
+                    Planters
+                </a>
+                <a href="{% url 'store:product_listing' %}?category=tableware"
+                    class="flex h-10 items-center justify-center px-5 rounded-full bg-white dark:bg-surface-dark border border-black/5 dark:border-white/10 text-[#1b170d] dark:text-white text-sm font-medium whitespace-nowrap transition hover:bg-black/5 dark:hover:bg-white/5">
+                    Tableware
+                </a>
+                <a href="{% url 'store:product_listing' %}?category=sculptures"
+                    class="flex h-10 items-center justify-center px-5 rounded-full bg-white dark:bg-surface-dark border border-black/5 dark:border-white/10 text-[#1b170d] dark:text-white text-sm font-medium whitespace-nowrap transition hover:bg-black/5 dark:hover:bg-white/5">
+                    Sculptures
+                </a>
+            </div>
+        </div>
+        <!-- New Arrivals (Horizontal Scroll) -->
+        <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between px-4">
+                <h2 class="text-[#1b170d] dark:text-white text-xl font-bold leading-tight">Fresh from the Kiln</h2>
+                <a href="{% url 'store:product_listing' %}" class="text-primary text-sm font-bold">See all</a>
+            </div>
+            <div class="w-full overflow-x-auto no-scrollbar pl-4 pb-4">
+                <div class="flex gap-4 min-w-max">
+                    {% for item in new_arrivals %}
+                    <div class="flex flex-col w-[160px] gap-3 group cursor-pointer">
+                        <a href="{% url 'store:product_detail' item.id %}"
+                            class="relative w-full aspect-[4/5] overflow-hidden rounded-xl bg-gray-100 dark:bg-surface-dark">
+                            {% if item.main_image %}
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                                style='background-image: url("{{ item.main_image.url }}");'>
+                            </div>
+                            {% else %}
+                            <div class="absolute inset-0 flex items-center justify-center bg-gray-200">
+                                <span class="material-symbols-outlined text-gray-400">image</span>
+                            </div>
+                            {% endif %}
+                            <div
+                                class="absolute bottom-2 left-2 bg-primary px-2 py-0.5 rounded text-[10px] font-bold text-[#1b170d]">
+                                NEW</div>
+                            {% if user.is_authenticated %}
+                            {% if item.id in wishlist_product_ids %}
+                            <a href="{% url 'store:add_to_wishlist' item.id %}"
+                                onclick="event.preventDefault(); event.stopPropagation(); window.location.href=this.href;"
+                                class="absolute top-2 right-2 size-8 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm flex items-center justify-center text-red-500 hover:text-red-500 dark:hover:text-red-500 hover:scale-110 transition-all shadow-md z-10">
+                                <span class="material-symbols-outlined text-[20px]"
+                                    style="font-variation-settings: 'FILL' 1;">favorite</span>
+                            </a>
+                            {% else %}
+                            <a href="{% url 'store:add_to_wishlist' item.id %}"
+                                onclick="event.preventDefault(); event.stopPropagation(); window.location.href=this.href;"
+                                class="absolute top-2 right-2 size-8 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-500 hover:scale-110 transition-all shadow-md z-10">
+                                <span class="material-symbols-outlined text-[20px]">favorite</span>
+                            </a>
+                            {% endif %}
+                            {% endif %}
+                        </a>
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h3>{{ item.name }}</h3>
+                                <a href="{% url 'store:add_to_cart' item.id %}"
+                                    class="text-primary hover:text-primary-dark">
+                                    <span class="material-symbols-outlined text-[20px]">add_circle</span>
+                                </a>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">${{ item.price }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <!-- Featured (Masonry Grid) -->
+        <div class="flex flex-col px-4 gap-4">
+            <h2 class="text-[#1b170d] dark:text-white text-xl font-bold leading-tight">Curated Collections</h2>
+            <div class="columns-2 gap-4 space-y-4">
+                {% for product in featured_products %}
+                <div
+                    class="break-inside-avoid relative flex flex-col gap-3 group rounded-xl bg-white dark:bg-surface-dark p-2 shadow-sm border border-black/5 dark:border-white/5">
+                    <a href="{% url 'store:product_detail' product.id %}"
+                        class="relative w-full aspect-[4/5] overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
+                        {% if product.main_image %}
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                            style='background-image: url("{{ product.main_image.url }}");'>
+                        </div>
+                        {% else %}
+                        <div class="absolute inset-0 flex items-center justify-center bg-gray-200">
+                            <span class="material-symbols-outlined text-gray-400">image</span>
+                        </div>
+                        {% endif %}
+                        {% if user.is_authenticated %}
+                        {% if product.id in wishlist_product_ids %}
+                        <a href="{% url 'store:add_to_wishlist' product.id %}"
+                            onclick="event.preventDefault(); event.stopPropagation(); window.location.href=this.href;"
+                            class="absolute top-2 right-2 size-8 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm flex items-center justify-center text-red-500 hover:text-red-500 dark:hover:text-red-500 hover:scale-110 transition-all shadow-md z-10">
+                            <span class="material-symbols-outlined text-[20px]"
+                                style="font-variation-settings: 'FILL' 1;">favorite</span>
+                        </a>
+                        {% else %}
+                        <a href="{% url 'store:add_to_wishlist' product.id %}"
+                            onclick="event.preventDefault(); event.stopPropagation(); window.location.href=this.href;"
+                            class="absolute top-2 right-2 size-8 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-500 hover:scale-110 transition-all shadow-md z-10">
+                            <span class="material-symbols-outlined text-[20px]">favorite</span>
+                        </a>
+                        {% endif %}
+                        {% endif %}
+                    </a>
+                    <div class="px-1 pb-1">
+                        <h3>{{ product.name }}</h3>
+                        <div class="flex items-center justify-between mt-1">
+                            <p class="text-gray-500 dark:text-gray-400 text-xs font-medium">${{ product.price }}</p>
+                            <a href="{% url 'store:add_to_cart' product.id %}"
+                                class="size-6 rounded bg-primary/20 hover:bg-primary text-primary hover:text-[#1b170d] flex items-center justify-center transition">
+                                <span class="material-symbols-outlined text-[16px]">add</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <!-- Meet the Makers -->
+        <div class="bg-white dark:bg-surface-dark py-8 px-4 mt-2">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 class="text-[#1b170d] dark:text-white text-lg font-bold">Meet the Maker</h2>
+                    <p class="text-gray-500 text-sm">Artist of the month</p>
+                </div>
+                <a href="{% static 'ourstory.html' %}" class="text-primary text-sm font-bold">Read Story</a>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="size-20 shrink-0 rounded-full bg-gray-200 overflow-hidden border-2 border-primary/20">
+                    <img alt="Portrait of a female potter smiling in her studio" class="w-full h-full object-cover"
+                        data-alt="Female artist portrait"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIid9Z63YI2EICH3-Ti10ckPWrU36aicCIqc9kBl-mymbgRZU_0UkPgXv-CG1hRGuq-MtX-2HPMBvVW-kh4Zk5Xb4VdT0YdOkT_Ta92BpGY_JkA65FEGVobfrFbscA1SqnG1QmCEsJ3bMVu7xAnb5sO6gUd3kgjoGOWvwCQZ-KxirHkmHfXa2nht1LEKz76DjB9y8FUY652AmaLjcV5dgko1UhAG0wYtH5mmC5Bd9nLDw0IEVkHMYiQmirPhSmFf6_MGNYnddRarHA" />
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-[#1b170d] dark:text-white mb-1">Elara Vance</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed line-clamp-2">
+                        Specializing in organic forms and natural glazes, Elara creates pieces that bring the calm of
+                        the forest into your daily rituals.
+                    </p>
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-4">
+                <div class="aspect-square rounded-lg bg-gray-100 overflow-hidden">
+                    <img class="w-full h-full object-cover" data-alt="Detailed texture of ceramic glaze"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwR9xtprqglB7sClz8a33FeNgWu_l-JLkw2UHjlCT-Pp7yasfkIIGBXPVyz6Zer9MVM_l2-S1THBeGWIpz3o4LF3umk9AO_qEI3NP5HuGnu6DpzO_TS4i0rLfH0061aUCegVflu7JaIS8rrK5ZkZh09Yg8xqEl4xcP2g_eb3pQtFJzPONETKYWU0VPzXBQX2Sm0jUV2A0HgvD1-Zet2W7u8ptD_0ZrdloFdcYndYCtis7RTrGnf4TwOlNeNrLCI3agBYbvgpPqvJuo" />
+                </div>
+                <div class="aspect-square rounded-lg bg-gray-100 overflow-hidden">
+                    <img class="w-full h-full object-cover" data-alt="Pottery wheel hands working"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuADBC3g6WdbmL7UP7lVKaQOEjlGzsr_7kB6HI7VjJOeiB82F7ZlrHhQskWn6v3pkqpNpK-FKRQvN75VFxn74H55ofNEKm5p35JVtf864-Q61n4S7oGS31Kj1mDr13VqQzvDb2BOKRqGfs1-n1e69PZWO0gkKA3txBDbFj1wNk8dWSIfY4MyfponSGUjBbVCOCvJsxIhzme4b-kKMlATsVz0U51Bwo2Bde1z8a-AOHekElwAgujhAe6hcZzCgV3LCt6RJuxEUHL0GWif" />
+                </div>
+                <div class="aspect-square rounded-lg bg-gray-100 overflow-hidden relative">
+                    <img class="w-full h-full object-cover opacity-80" data-alt="Shelves full of finished pottery"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjzDkCIWzRuIii8IKKAiSa_mkfzdalRfVa5BItXU5V-h6LhwO6lwXDsTQ4uldLFKL-FxcUO4Jo3FhLzsKl6CpibFEdOplZYcKjBndHG6CE0VJuXUfQ7O-PIj0uluPgWQ9ymyQjDyWfdxFcR7cDvE6rFL8F7GORVlbRE4brbp1HP0srjsPvcYOqQUMOoZJbNpmgpfTc4I40uwGOVSbqzkQ1vm9jY1NO0GaVI_EHpMDP7LOnj5POTdqPdjOIR9f6EkEGwSf13ZcLPBH-" />
+                    <div
+                        class="absolute inset-0 flex items-center justify-center bg-black/30 text-white font-bold text-sm">
+                        +12</div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="mt-20 border-t border-earth-border dark:border-white/10 bg-white dark:bg-black/20 pb-32">
+        <div
+            class="max-w-[1600px] mx-auto px-6 lg:px-12 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-sm text-earth-muted dark:text-gray-500">© 2023 Ceramic Shop. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a class="text-earth-dark dark:text-white hover:text-primary transition-colors text-sm font-medium"
+                    href="{% static 'policy.html' %}">Privacy Policy</a>
+                <a class="text-earth-dark dark:text-white hover:text-primary transition-colors text-sm font-medium"
+                    href="{% static 'termsofservice.html' %}">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <!-- Bottom Navigation -->
+    <nav
+        class="fixed bottom-0 left-0 w-full bg-white dark:bg-surface-dark border-t border-gray-100 dark:border-white/5 pb-5 pt-3 px-6 z-50">
+        <ul class="flex items-center justify-between">
+            <li>
+                <a class="flex flex-col items-center gap-1 text-primary" href="{% url 'store:home' %}">
+                    <span class="material-symbols-outlined text-[24px]">home</span>
+                    <span class="text-[10px] font-bold">Home</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex flex-col items-center gap-1 text-gray-400 hover:text-[#1b170d] dark:hover:text-white transition"
+                    href="{% url 'store:product_listing' %}">
+                    <span class="material-symbols-outlined text-[24px]">search</span>
+                    <span class="text-[10px] font-medium">Search</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex flex-col items-center gap-1 text-gray-400 hover:text-[#1b170d] dark:hover:text-white transition"
+                    href="{% url 'store:wishlist' %}">
+                    <span class="material-symbols-outlined text-[24px]">favorite</span>
+                    <span class="text-[10px] font-medium">Saved</span>
+                </a>
+            </li>
+            <li>
+                {% if user.is_authenticated %}
+                <a class="flex flex-col items-center gap-1 text-gray-400 hover:text-[#1b170d] dark:hover:text-white transition"
+                    href="{% url 'store:logout' %}">
+                    <span class="material-symbols-outlined text-[24px]">logout</span>
+                    <span class="text-[10px] font-medium">Logout</span>
+                </a>
+                {% else %}
+                <a class="flex flex-col items-center gap-1 text-gray-400 hover:text-[#1b170d] dark:hover:text-white transition"
+                    href="{% url 'store:login' %}">
+                    <span class="material-symbols-outlined text-[24px]">person</span>
+                    <span class="text-[10px] font-medium">Login</span>
+                </a>
+                {% endif %}
+            </li>
+        </ul>
+    </nav>
+</body>
+
+</html>

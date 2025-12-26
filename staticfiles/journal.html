@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ceramic Journal</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d47311",
+                        "primary-dark": "#b05d0e",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-light": "#f3ede7",
+                        "surface-dark": "#362b22",
+                        "text-main-light": "#1b140d",
+                        "text-main-dark": "#f8f7f6",
+                        "text-sub-light": "#9a734c",
+                        "text-sub-dark": "#d6bba0",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"],
+                        "sans": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        body {
+            min-height: 100vh;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-[#1a120b] min-h-screen font-display antialiased transition-colors duration-200 flex flex-col">
+    <header
+        class="sticky top-0 z-50 w-full bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 cursor-pointer">
+                <span class="material-symbols-outlined text-3xl text-primary">manufacturing</span>
+                <h1 class="text-text-main-light dark:text-text-main-dark text-2xl font-bold tracking-tight">Clay &amp;
+                    Co.</h1>
+            </a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-text-main-light dark:text-text-main-dark font-sans font-medium text-sm hover:text-primary transition-colors"
+                    href="/products/">Shop</a>
+                <a class="text-primary font-sans font-medium text-sm" href="/static/journal.html">Journal</a>
+                <a class="text-text-main-light dark:text-text-main-dark font-sans font-medium text-sm hover:text-primary transition-colors"
+                    href="/products/">Artisans</a>
+                <a class="text-text-main-light dark:text-text-main-dark font-sans font-medium text-sm hover:text-primary transition-colors"
+                    href="#">Workshops</a>
+                <a class="text-text-main-light dark:text-text-main-dark font-sans font-medium text-sm hover:text-primary transition-colors"
+                    href="/static/ourstory.html">About</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button
+                    class="p-2 text-text-main-light dark:text-text-main-dark hover:bg-stone-100 dark:hover:bg-stone-800 rounded-full transition-colors">
+                    <span class="material-symbols-outlined text-[22px]">search</span>
+                </button>
+                <a href="/wishlist/"
+                    class="hidden sm:block p-2 text-text-main-light dark:text-text-main-dark hover:bg-stone-100 dark:hover:bg-stone-800 rounded-full transition-colors">
+                    <span class="material-symbols-outlined text-[22px]">favorite</span>
+                </a>
+                <a href="/cart/"
+                    class="p-2 text-text-main-light dark:text-text-main-dark hover:bg-stone-100 dark:hover:bg-stone-800 rounded-full transition-colors relative">
+                    <span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+                    <span class="absolute top-1 right-1 size-2 bg-primary rounded-full"></span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <main class="flex-1 w-full max-w-7xl mx-auto px-6 py-8 flex flex-col gap-16">
+        <section
+            class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-stone-200 dark:border-stone-800 pb-6">
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 md:pb-0">
+                <button
+                    class="whitespace-nowrap px-6 py-2 rounded-full bg-text-main-light dark:bg-white text-white dark:text-black font-sans font-medium text-sm hover:shadow-lg transition-all">All
+                    Stories</button>
+                <button
+                    class="whitespace-nowrap px-6 py-2 rounded-full bg-transparent hover:bg-stone-100 dark:hover:bg-stone-800 text-text-main-light dark:text-text-main-dark border border-stone-200 dark:border-stone-700 font-sans font-medium text-sm transition-all">Studio
+                    Tours</button>
+                <button
+                    class="whitespace-nowrap px-6 py-2 rounded-full bg-transparent hover:bg-stone-100 dark:hover:bg-stone-800 text-text-main-light dark:text-text-main-dark border border-stone-200 dark:border-stone-700 font-sans font-medium text-sm transition-all">Techniques</button>
+                <button
+                    class="whitespace-nowrap px-6 py-2 rounded-full bg-transparent hover:bg-stone-100 dark:hover:bg-stone-800 text-text-main-light dark:text-text-main-dark border border-stone-200 dark:border-stone-700 font-sans font-medium text-sm transition-all">History</button>
+                <button
+                    class="whitespace-nowrap px-6 py-2 rounded-full bg-transparent hover:bg-stone-100 dark:hover:bg-stone-800 text-text-main-light dark:text-text-main-dark border border-stone-200 dark:border-stone-700 font-sans font-medium text-sm transition-all">Guides</button>
+            </div>
+            <div class="hidden md:flex items-center gap-2 text-sm text-stone-500 font-sans">
+                <span>Sort by:</span>
+                <select
+                    class="bg-transparent border-none text-text-main-light dark:text-text-main-dark font-medium focus:ring-0 cursor-pointer">
+                    <option>Newest First</option>
+                    <option>Popular</option>
+                    <option>Oldest</option>
+                </select>
+            </div>
+        </section>
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+            <div
+                class="lg:col-span-7 group cursor-pointer relative overflow-hidden rounded-2xl aspect-[16/10] shadow-sm">
+                <div class="absolute inset-0 bg-center bg-cover transition-transform duration-700 group-hover:scale-105"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCebiI5o-0YrhZB-nl5t4qR0ItmziUPsLjHgD0XmBfxG5OENchNxPpDRdOxyEt16tVgduchxR5TSGUrVoZwUCadkbmgyJnvLcN3a6VNXfBti0xBJIWBFN1WiH4pAw5xNa6FL9T-12SFYEiwDEgUCiV1vnBdKGr1FtLpgSCkf9y6kcbKgWVghRZGqNZRNoC8iutaJgrZjSoi5Y7ukj06G68w2v_WO-bsKSCOc_sQqyZjwwn_-R33WxLbtzi_wVq-LVcVExjzpKTIPbzs");'>
+                </div>
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500"></div>
+            </div>
+            <div class="lg:col-span-5 flex flex-col gap-6 items-start">
+                <div class="flex items-center gap-3">
+                    <span
+                        class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Featured
+                        Story</span>
+                    <span class="text-stone-400 text-xs font-medium font-sans flex items-center gap-1">
+                        October 24, 2023
+                    </span>
+                </div>
+                <h2
+                    class="text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.1] text-text-main-light dark:text-text-main-dark cursor-pointer hover:text-primary transition-colors">
+                    The Art of Glazing: A conversation with Studio Arhoj
+                </h2>
+                <p class="text-lg text-stone-600 dark:text-stone-400 font-sans leading-relaxed">
+                    Discover the unique chemical processes and artistic intuition that go into creating the signature
+                    drip glazes that have made Studio Arhoj famous worldwide. We sit down with the founder to discuss
+                    accidents, chemistry, and beauty.
+                </p>
+                <div class="flex items-center gap-6 pt-4">
+                    <div class="flex items-center gap-3">
+                        <img alt="Author" class="size-10 rounded-full border-2 border-white dark:border-stone-800"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUsT9nenDifwRWFTx7Ts3jlBwrWukW7ZBcEVFuLQ_FBuDzQ5qfpZijmNrF1dGYvUTkVohq2JUvKZOhnzfgSybDD4ZZuTXtZAOfJ4U8ilrtOul9YvHdHT-gD0GpR26OJWMSGWxToypQ3YEdadoN9ebDsGsT1lexZo1aImjMv3QCJVqV9BFak8hW98k4OnhydU7cEVlLjnq12LisV7gjzdgfwHDOePDkUjYX3l3pjOQwboRssYUCn1qrTq1zPJlRQEvCWrax_ybTAtHY" />
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold text-text-main-light dark:text-text-main-dark">Sarah
+                                Jenkins</span>
+                            <span class="text-xs text-stone-500">Editor in Chief</span>
+                        </div>
+                    </div>
+                    <div class="h-8 w-px bg-stone-200 dark:bg-stone-700"></div>
+                    <span
+                        class="text-text-sub-light dark:text-text-sub-dark text-sm font-medium font-sans flex items-center gap-1">
+                        <span class="material-symbols-outlined text-lg">schedule</span> 5 min read
+                    </span>
+                </div>
+                <button
+                    class="mt-4 px-8 py-3 bg-text-main-light dark:bg-white text-white dark:text-black rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center gap-2">
+                    Read Full Story <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </button>
+            </div>
+        </section>
+        <section>
+            <div class="flex items-center justify-between mb-10">
+                <h3 class="text-3xl font-bold text-text-main-light dark:text-text-main-dark flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-3xl">auto_awesome</span>
+                    Latest Stories
+                </h3>
+                <a class="hidden sm:flex items-center gap-1 text-primary hover:text-primary-dark font-bold font-sans transition-colors"
+                    href="#">
+                    View Archive <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+                <article class="flex flex-col gap-4 group cursor-pointer">
+                    <div
+                        class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-surface-light dark:bg-stone-800 shadow-sm group-hover:shadow-md transition-shadow">
+                        <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-110"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAWmqspm-tAhu-4LGqr0BN9oXSyZcVac6Q0c2Gx5LfQSt5gJuTt8djJO0jC_94oE9GSVDxXuhrKlqKC5akF3qu6neC5KBnxHTrN7LB6MNXTbJBwTVqF6P-K54QrRsGkRD15wKIf9iC6H6QEPOHRV4KABv4JoUTvF99t1ixruU4U7R5riw9tOGVJ5vWhjQn6mDdm0_O6_MnOYoGvq_DhvF9WNA_oTf-EIcZw0FtW3SqCmLgQPcL3D66seusQz55ESXpNQCdtU-x93pmr");'>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="px-3 py-1 bg-white/90 dark:bg-black/70 backdrop-blur-sm text-primary text-xs font-bold uppercase tracking-wider rounded-md">Wellness</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <h4
+                            class="text-xl font-bold text-text-main-light dark:text-text-main-dark leading-tight group-hover:text-primary transition-colors">
+                            Finding Center: Mental Health and Clay</h4>
+                        <p class="text-stone-500 dark:text-stone-400 text-sm font-sans line-clamp-2">How working with
+                            your hands can ground you in a digital world.</p>
+                        <span class="text-text-sub-light dark:text-text-sub-dark text-xs font-medium font-sans mt-1">4
+                            min read</span>
+                    </div>
+                </article>
+                <article class="flex flex-col gap-4 group cursor-pointer">
+                    <div
+                        class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-surface-light dark:bg-stone-800 shadow-sm group-hover:shadow-md transition-shadow">
+                        <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-110"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBDR50D06Kn2vu48UoQ--cCDillbY5hdTyTAv9ntTM52vpiIcQi65pF9CoiHBvQ7gqaDz8PkR4-8MmjoBKv52mWe6yYBqgtEf0OvUTbwLU6CDBpqpJwpunfvvNWd8KSfmE197u50unWwdOoA0P-cIxZzGfIeytD2T6r4MVoGPDWpQE34CSs3PnYIVGt3WoLKN2y2RdTWtvJWCbKX7UxacdJIP54nXx9kvsqjIp1b6tKRteTD2AZ-XpFvlh1QRR9JIm96vMFYZ1KMBi3");'>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="px-3 py-1 bg-white/90 dark:bg-black/70 backdrop-blur-sm text-primary text-xs font-bold uppercase tracking-wider rounded-md">Trends</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <h4
+                            class="text-xl font-bold text-text-main-light dark:text-text-main-dark leading-tight group-hover:text-primary transition-colors">
+                            Why Wabi-Sabi is Returning to Interiors</h4>
+                        <p class="text-stone-500 dark:text-stone-400 text-sm font-sans line-clamp-2">Imperfection is the
+                            new perfection in modern home decor styling.</p>
+                        <span class="text-text-sub-light dark:text-text-sub-dark text-xs font-medium font-sans mt-1">3
+                            min read</span>
+                    </div>
+                </article>
+                <article class="flex flex-col gap-4 group cursor-pointer">
+                    <div
+                        class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-surface-light dark:bg-stone-800 shadow-sm group-hover:shadow-md transition-shadow">
+                        <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-110"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAKj7uIgx8ouDfhrBwOaow5rR1t9NpWjw1DfwmNmM8jIjzGJAPQl0ALLwHSJpFeyJun0I8_6heg7BQ05gbrVPBBcrA04z7eV52LuRqde3tX6T6r3G2kcAtI_Hg0kJrt0yOjDLVExulxQKtZXNjzfb-k0wljZGbp0kmUXapwWK7HxitwHTXnnfFPHZ7O2OuWdKl91q1q-NjpanZDdxlYa9_roU5Au8_WiG_GchR9UVQL-Y4nopOo2k5Ze67zv4AymeFZhWKTZz_MkVBm");'>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="px-3 py-1 bg-white/90 dark:bg-black/70 backdrop-blur-sm text-primary text-xs font-bold uppercase tracking-wider rounded-md">Materials</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <h4
+                            class="text-xl font-bold text-text-main-light dark:text-text-main-dark leading-tight group-hover:text-primary transition-colors">
+                            Sourcing Local: The journey of river clay</h4>
+                        <p class="text-stone-500 dark:text-stone-400 text-sm font-sans line-clamp-2">Following a master
+                            potter as she harvests raw materials from the riverbed.</p>
+                        <span class="text-text-sub-light dark:text-text-sub-dark text-xs font-medium font-sans mt-1">6
+                            min read</span>
+                    </div>
+                </article>
+                <article class="flex flex-col gap-4 group cursor-pointer">
+                    <div
+                        class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-surface-light dark:bg-stone-800 shadow-sm group-hover:shadow-md transition-shadow">
+                        <div class="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-110"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC7tp967_IXfxxbcPqhZILyrQOlV-XedhWqH0h_38KeNvV2OGeIltPXaVRKdMfLMKCWacwVHYyBnrHTqngRHEDCflVJbmUxImrSvsMCkq257Mz0XXH3IB83vVBNPOPK8dcNTG6vMZDxfPOifr9aNHOMOv76Bu3uDs1qbFbq_SBL-X9pJi70Y_WrJ5jPrJsOQA9W8_JOtYZNWBXwHNeGsHQKQSqRy7dhFUspoj7FPMow67WAlK8OP-I8F5O3WnAPgdsGfe4aEaWbhjpA");'>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="px-3 py-1 bg-white/90 dark:bg-black/70 backdrop-blur-sm text-primary text-xs font-bold uppercase tracking-wider rounded-md">Education</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <h4
+                            class="text-xl font-bold text-text-main-light dark:text-text-main-dark leading-tight group-hover:text-primary transition-colors">
+                            Firing Techniques: Raku vs. Kiln</h4>
+                        <p class="text-stone-500 dark:text-stone-400 text-sm font-sans line-clamp-2">Understanding the
+                            heat, the process, and the wildly different results.</p>
+                        <span class="text-text-sub-light dark:text-text-sub-dark text-xs font-medium font-sans mt-1">5
+                            min read</span>
+                    </div>
+                </article>
+            </div>
+            <div class="mt-8 flex justify-center sm:hidden">
+                <a class="px-6 py-3 border border-stone-300 dark:border-stone-700 rounded-lg text-text-main-light dark:text-text-main-dark font-bold font-sans w-full text-center"
+                    href="#">
+                    View Archive
+                </a>
+            </div>
+        </section>
+        <section
+            class="rounded-3xl bg-surface-light dark:bg-surface-dark px-8 py-16 md:px-16 md:py-20 relative overflow-hidden">
+            <div class="absolute -right-20 -top-20 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+            <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-stone-400/10 rounded-full blur-3xl"></div>
+            <div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col gap-8">
+                <div class="flex flex-col gap-4">
+                    <h2 class="text-3xl md:text-4xl font-bold text-text-main-light dark:text-text-main-dark">
+                        Subscribe for weekly inspiration
+                    </h2>
+                    <p class="text-stone-600 dark:text-stone-400 text-lg font-sans max-w-xl mx-auto">
+                        Join 15,000+ ceramic enthusiasts. Get the latest stories, artisan profiles, and pottery trends
+                        delivered to your inbox every Sunday.
+                    </p>
+                </div>
+                <form class="flex flex-col sm:flex-row gap-3 w-full max-w-lg mx-auto" onsubmit="event.preventDefault()">
+                    <input
+                        class="flex-1 rounded-xl bg-white dark:bg-stone-800 border-0 shadow-sm px-6 py-4 text-text-main-light dark:text-text-main-dark placeholder:text-stone-400 focus:ring-2 focus:ring-primary outline-none"
+                        placeholder="Enter your email address" required="" type="email" />
+                    <button
+                        class="px-8 py-4 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold shadow-lg shadow-primary/20 transition-all transform active:scale-95"
+                        type="submit">
+                        Subscribe
+                    </button>
+                </form>
+                <p class="text-xs text-stone-400 font-sans">No spam, unsubscribe anytime.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-surface-light dark:bg-[#150f09] border-t border-stone-200 dark:border-stone-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-1 flex flex-col gap-4">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-2xl text-primary">manufacturing</span>
+                        <span class="text-lg font-bold text-text-main-light dark:text-text-main-dark">Clay &amp;
+                            Co.</span>
+                    </div>
+                    <p class="text-stone-500 text-sm font-sans leading-relaxed">
+                        Celebrating the art of ceramics and the hands that shape them. A marketplace and journal for
+                        modern pottery lovers.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-text-main-light dark:text-text-main-dark mb-4">Shop</h4>
+                    <ul class="flex flex-col gap-2 text-sm text-stone-500 font-sans">
+                        <li><a class="hover:text-primary transition-colors" href="#">New Arrivals</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Tableware</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Vases</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Artists</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-text-main-light dark:text-text-main-dark mb-4">Journal</h4>
+                    <ul class="flex flex-col gap-2 text-sm text-stone-500 font-sans">
+                        <li><a class="hover:text-primary transition-colors" href="#">Studio Tours</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Techniques</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">History</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Events</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-text-main-light dark:text-text-main-dark mb-4">Connect</h4>
+                    <div class="flex gap-4">
+                        <a class="text-stone-400 hover:text-primary transition-colors" href="#">Instagram</a>
+                        <a class="text-stone-400 hover:text-primary transition-colors" href="#">Twitter</a>
+                        <a class="text-stone-400 hover:text-primary transition-colors" href="#">Pinterest</a>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="border-t border-stone-200 dark:border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-stone-400 text-xs font-sans">© 2023 Clay &amp; Co. All rights reserved.</p>
+                <div class="flex gap-6 text-xs text-stone-400 font-sans">
+                    <a class="hover:text-text-main-light dark:hover:text-text-main-dark" href="#">Privacy Policy</a>
+                    <a class="hover:text-text-main-light dark:hover:text-text-main-dark" href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            // document.documentElement.classList.add('dark');
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Registration - Clay &amp; Kiln</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eead2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221c10",
+                        "stone-text": "#1b170d",
+                        "stone-light": "#e7dfcf",
+                        "earth-gold": "#9a804c",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-stone-text dark:text-background-light font-display overflow-x-hidden selection:bg-primary selection:text-white">
+    <div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto px-4 pb-8">
+        <!-- Top App Bar -->
+        <div class="flex items-center justify-between py-4">
+            <a href="{% url 'store:login' %}"
+                class="flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-stone-light/20 active:bg-stone-light/40 transition-colors text-stone-text dark:text-background-light">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <h2
+                class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12 text-stone-text dark:text-background-light">
+                Clay &amp; Kiln</h2>
+        </div>
+        <!-- Hero Section -->
+        <div class="flex flex-col items-center pt-2 pb-6">
+            <!-- Hero Image -->
+            <div class="mb-6 relative group">
+                <div
+                    class="absolute -inset-1 rounded-full bg-gradient-to-tr from-stone-light to-primary opacity-30 blur-sm group-hover:opacity-50 transition duration-500">
+                </div>
+                <img alt="Ceramic clay texture"
+                    class="relative size-24 rounded-full object-cover border-4 border-background-light dark:border-background-dark shadow-sm"
+                    data-alt="Close up texture of speckled beige ceramic clay"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuPcQfpRmyiU6MqChZ6ydlrl-zdGrOkgi0RA2NVtnAbQv98it6DJAmYRKVb3NpuYnYfypDN2DkvVIr6g5qxEIoXj_DlhqVILw1Uo-7qL-RBnWypdWeeQFqw6kZfViS1CJGa8wwRZbyf83FCPSXHw2qvGHubBB9tPmB-YpMo6Z4PoZ3OoyrTx8WxxGQZKGnL4eBcXHBJ8nEEJXNCr2r9kAwJwx8y7BDpnc4nyC4MxV-zYelTYaVII8_Jbvci9gVVacSxyMex8OH-l8k" />
+            </div>
+            <h1
+                class="text-[32px] font-bold leading-tight text-center text-stone-text dark:text-background-light tracking-tight mb-2">
+                Join the Studio</h1>
+            <p
+                class="text-base font-normal leading-normal text-center text-stone-text/80 dark:text-background-light/70 max-w-[280px]">
+                Discover unique ceramics from independent artisans.</p>
+        </div>
+
+        <!-- Django Messages -->
+        {% if messages %}
+        <div class="mb-4 space-y-2">
+            {% for message in messages %}
+            <div
+                class="px-4 py-3 rounded-full {% if message.tags == 'error' %}bg-red-100 dark:bg-red-900/20 text-red-800 dark:text-red-200 border border-red-200 dark:border-red-800{% elif message.tags == 'success' %}bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-200 border border-green-200 dark:border-green-800{% else %}bg-blue-100 dark:bg-blue-900/20 text-blue-800 dark:text-blue-200 border border-blue-200 dark:border-blue-800{% endif %}">
+                <p class="text-sm font-medium text-center">{{ message }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Registration Form -->
+        <form method="POST" action="{% url 'store:register' %}" class="flex flex-col gap-4 w-full">
+            {% csrf_token %}
+            <!-- Full Name -->
+            <div class="flex flex-col w-full">
+                <label class="sr-only" for="fullname">Full Name</label>
+                <div class="relative flex items-center">
+                    <input name="fullname"
+                        class="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-full text-stone-text dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-stone-light dark:border-stone-700 bg-background-light dark:bg-stone-900/50 focus:border-primary h-14 placeholder:text-earth-gold dark:placeholder:text-stone-500 px-6 text-base font-normal leading-normal transition-all"
+                        id="fullname" placeholder="Full Name" type="text" required />
+                </div>
+            </div>
+            <!-- Email Address -->
+            <div class="flex flex-col w-full">
+                <label class="sr-only" for="email">Email Address</label>
+                <div class="relative flex items-center">
+                    <input name="email"
+                        class="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-full text-stone-text dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-stone-light dark:border-stone-700 bg-background-light dark:bg-stone-900/50 focus:border-primary h-14 placeholder:text-earth-gold dark:placeholder:text-stone-500 px-6 text-base font-normal leading-normal transition-all"
+                        id="email" placeholder="Email Address" type="email" required />
+                </div>
+            </div>
+            <!-- Password -->
+            <div class="flex flex-col w-full">
+                <label class="sr-only" for="password">Password</label>
+                <div class="relative flex items-center">
+                    <input name="password" id="reg-password-field"
+                        class="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-full text-stone-text dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-stone-light dark:border-stone-700 bg-background-light dark:bg-stone-900/50 focus:border-primary h-14 placeholder:text-earth-gold dark:placeholder:text-stone-500 px-6 pr-12 text-base font-normal leading-normal transition-all"
+                        id="password" placeholder="Password" type="password" required />
+                    <button onclick="toggleRegPassword(event)"
+                        class="absolute right-4 text-earth-gold dark:text-stone-500 hover:text-primary transition-colors flex items-center justify-center"
+                        type="button">
+                        <span class="material-symbols-outlined text-[20px]" id="reg-password-icon">visibility</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Create Account Button -->
+            <button type="submit"
+                class="mt-2 w-full h-14 bg-primary hover:bg-[#d69820] active:scale-[0.98] transition-all rounded-full text-white text-base font-bold tracking-wide shadow-md shadow-primary/20 flex items-center justify-center gap-2">
+                Create Account
+            </button>
+            <!-- Terms -->
+            <p class="text-xs text-center text-stone-text/60 dark:text-background-light/40 px-4">
+                By joining, you agree to our <a class="underline hover:text-primary transition-colors"
+                    href="{% static 'termsofservice.html' %}">Terms of
+                    Service</a> and <a class="underline hover:text-primary transition-colors"
+                    href="{% static 'policy.html' %}">Privacy
+                    Policy</a>.
+            </p>
+            <!-- Divider -->
+            <div class="relative py-4">
+                <div aria-hidden="true" class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-stone-light dark:border-stone-800"></div>
+                </div>
+                <div class="relative flex justify-center">
+                    <span
+                        class="bg-background-light dark:bg-background-dark px-2 text-sm text-stone-text/50 dark:text-background-light/30">Or
+                        continue with</span>
+                </div>
+            </div>
+            <!-- Social Login Buttons -->
+            <div class="flex flex-col gap-3">
+                <button
+                    class="w-full h-14 border border-stone-light dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 active:scale-[0.99] transition-all rounded-full flex items-center justify-center gap-3 bg-white dark:bg-stone-900"
+                    type="button">
+                    <img alt="Apple Logo" class="w-5 h-5 dark:invert" data-alt="Apple Logo"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8YEutpUGLZPAzTjX82qp6lpmkshEYxlYmQ1plKE_yFt7fDpXAnZhE6ldZ8rWwPW-OMWXPgl8Kxxt2CntgYB_XyfYkefUwEvE4S6-h4dN9qhh6CRfxJqDXW9wp15Pl3MdYEUrj2hs93CRek8Wj1JDsdIyDUO8iqdZznBvExIx4E7vI46mdaEvlVHqPAK1-R45dJsuSoOgapHhffEf2qqN3kvm83ajfF52hprk71cAk2f2kchrRvoXCLQMh7gaFQnWLYI6XxZK0gIuO" />
+                    <span class="text-stone-text dark:text-white font-medium">Sign up with Apple</span>
+                </button>
+                <button
+                    class="w-full h-14 border border-stone-light dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 active:scale-[0.99] transition-all rounded-full flex items-center justify-center gap-3 bg-white dark:bg-stone-900"
+                    type="button">
+                    <img alt="Google Logo" class="w-5 h-5" data-alt="Google Logo"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLP50gs6HTqdwzvdcnRRh6z38shP2OUGHvCGbeSwM83eB-0rh-Y9z0uVNKYhQdEY5Bsu4hRzK3-LCT7qSoP6pN3JBUKOMNZYdVeIQoQzKMyLKIFdRnsFamquUc-nAgYg019uD5kEZNn6E45pey7nnIWBdVXfcZbRLZqcfXZhSFqVttJCJp7SbHXoFmEvvcbD6chSRXuJAsMEqCQbWhHIIH4WR81Jdn1PHsgr8SM9BCY0yZPs5plLk67e5Q9vX-GdL2uMZXUmVrkErc" />
+                    <span class="text-stone-text dark:text-white font-medium">Sign up with Google</span>
+                </button>
+            </div>
+        </form>
+        <!-- Footer -->
+        <div class="mt-auto pt-8 flex justify-center">
+            <p class="text-base text-stone-text/80 dark:text-background-light/70">
+                Already have an account?
+                <a class="font-bold text-primary hover:text-[#d69820] transition-colors ml-1"
+                    href="{% url 'store:login' %}">Log in</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function toggleRegPassword(event) {
+            event.preventDefault();
+            const passwordField = document.getElementById('reg-password-field');
+            const passwordIcon = document.getElementById('reg-password-icon');
+
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                passwordIcon.textContent = 'visibility_off';
+            } else {
+                passwordField.type = 'password';
+                passwordIcon.textContent = 'visibility';
+            }
+        }
+    </script>
+</body>
+
+</html>
