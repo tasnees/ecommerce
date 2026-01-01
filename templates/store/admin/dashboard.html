@@ -1,0 +1,148 @@
+{% extends 'store/admin/base.html' %}
+
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Stats Cards -->
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <div class="flex items-center justify-between mb-4">
+            <div class="size-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined">payments</span>
+            </div>
+            <span class="text-xs font-bold text-green-500 bg-green-50 px-2 py-1 rounded">+12.5%</span>
+        </div>
+        <h3 class="text-gray-500 text-sm font-medium mb-1">Total Revenue</h3>
+        <p class="text-2xl font-black text-[#1b170d]">${{ total_revenue }}</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <div class="flex items-center justify-between mb-4">
+            <div class="size-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500">
+                <span class="material-symbols-outlined">shopping_bag</span>
+            </div>
+            <span class="text-xs font-bold text-blue-500 bg-blue-50 px-2 py-1 rounded">+8.2%</span>
+        </div>
+        <h3 class="text-gray-500 text-sm font-medium mb-1">Total Orders</h3>
+        <p class="text-2xl font-black text-[#1b170d]">{{ total_orders }}</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <div class="flex items-center justify-between mb-4">
+            <div class="size-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-500">
+                <span class="material-symbols-outlined">inventory_2</span>
+            </div>
+            <span class="text-xs font-bold text-purple-500 bg-purple-50 px-2 py-1 rounded">{{ total_products }}
+                total</span>
+        </div>
+        <h3 class="text-gray-500 text-sm font-medium mb-1">Total Products</h3>
+        <p class="text-2xl font-black text-[#1b170d]">{{ total_products }}</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <div class="flex items-center justify-between mb-4">
+            <div class="size-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-500">
+                <span class="material-symbols-outlined">group</span>
+            </div>
+            <span class="text-xs font-bold text-orange-500 bg-orange-50 px-2 py-1 rounded">+5 new</span>
+        </div>
+        <h3 class="text-gray-500 text-sm font-medium mb-1">Total Customers</h3>
+        <p class="text-2xl font-black text-[#1b170d]">{{ total_customers }}</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Recent Orders -->
+    <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="p-6 border-b border-gray-50 flex items-center justify-between">
+            <h3 class="font-bold text-lg">Recent Orders</h3>
+            <a href="{% url 'store:admin_orders' %}" class="text-primary text-sm font-bold hover:underline">View All</a>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold">Order ID</th>
+                        <th class="px-6 py-4 font-semibold">Customer</th>
+                        <th class="px-6 py-4 font-semibold">Status</th>
+                        <th class="px-6 py-4 font-semibold">Amount</th>
+                        <th class="px-6 py-4 font-semibold text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-50">
+                    {% for order in recent_orders %}
+                    <tr class="hover:bg-gray-50/50 transition">
+                        <td class="px-6 py-4 font-bold text-sm text-gray-900">#{{ order.order_number }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">{{ order.shipping_full_name }}</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider 
+                            {% if order.status == 'delivered' %}bg-green-100 text-green-700
+                            {% elif order.status == 'pending' %}bg-yellow-100 text-yellow-700
+                            {% elif order.status == 'shipped' %}bg-blue-100 text-blue-700
+                            {% else %}bg-gray-100 text-gray-700{% endif %}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm font-bold">${{ order.total }}</td>
+                        <td class="px-6 py-4 text-right">
+                            <a href="{% url 'store:admin_order_detail' order.id %}"
+                                class="text-primary hover:text-primary-dark font-bold text-xs">Details</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-12 text-center text-gray-400 italic">No recent orders found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Low Stock Alert -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="p-6 border-b border-gray-50 flex items-center justify-between">
+            <h3 class="font-bold text-lg">Low Stock Alerts</h3>
+            <span class="bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">Action Required</span>
+        </div>
+        <div class="p-4 space-y-4">
+            {% for product in low_stock_products %}
+            <div
+                class="flex items-center gap-4 p-3 rounded-xl hover:bg-red-50 transition border border-transparent hover:border-red-100">
+                <div class="size-12 rounded-lg bg-gray-100 overflow-hidden shrink-0">
+                    {% if product.main_image %}
+                    <img src="{{ product.main_image.url }}" class="w-full h-full object-cover">
+                    {% else %}
+                    <div
+                        class="w-full h-full flex items-center justify-center text-gray-400 bg-gray-50 border border-gray-200 rounded">
+                        <span class="material-symbols-outlined text-sm">image</span>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h4 class="text-sm font-bold text-gray-900 truncate">{{ product.name }}</h4>
+                    <p class="text-xs text-gray-500">{{ product.category.name }}</p>
+                </div>
+                <div class="text-right">
+                    <span
+                        class="text-sm font-black {% if product.stock == 0 %}text-red-600{% else %}text-orange-600{% endif %}">{{
+                        product.stock }}</span>
+                    <p class="text-[10px] text-gray-400 font-bold uppercase">Left</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="py-12 text-center text-gray-400 italic">
+                <span class="material-symbols-outlined text-4xl mb-2 opacity-20">inventory</span>
+                <p>Stock levels are healthy.</p>
+            </div>
+            {% endfor %}
+            <div class="pt-4">
+                <a href="{% url 'store:admin_inventory' %}"
+                    class="w-full inline-flex items-center justify-center h-10 bg-admin-bg hover:bg-gray-100 text-[#1b170d] text-xs font-bold rounded-xl transition">
+                    View Full Inventory
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

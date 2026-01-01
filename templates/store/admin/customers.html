@@ -1,0 +1,53 @@
+{% extends 'store/admin/base.html' %}
+
+{% block page_title %}Customer Management{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
+                <tr>
+                    <th class="px-6 py-4 font-semibold">Customer</th>
+                    <th class="px-6 py-4 font-semibold">Email</th>
+                    <th class="px-6 py-4 font-semibold">Orders</th>
+                    <th class="px-6 py-4 font-semibold">Total Spent</th>
+                    <th class="px-6 py-4 font-semibold">Joined Date</th>
+                    <th class="px-6 py-4 font-semibold text-right">Action</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-50">
+                {% for customer in customers %}
+                <tr class="hover:bg-gray-50/50 transition">
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">
+                                {{ customer.username|slice:":1"|upper }}
+                            </div>
+                            <span class="text-sm font-bold text-gray-900">{{ customer.username }}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-600">{{ customer.email }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600">{{ customer.order_count }}</td>
+                    <td class="px-6 py-4 font-bold text-sm text-gray-900">${{ customer.total_spent }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-500">{{ customer.date_joined|date:"M d, Y" }}</td>
+                    <td class="px-6 py-4 text-right">
+                        <button class="text-gray-400 hover:text-primary transition">
+                            <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                        </button>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="px-6 py-20 text-center text-gray-400 italic">
+                        <span class="material-symbols-outlined text-6xl mb-4 opacity-10">group</span>
+                        <p>No customers found.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

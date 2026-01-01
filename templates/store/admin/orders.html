@@ -1,0 +1,87 @@
+{% extends 'store/admin/base.html' %}
+
+{% block page_title %}Order Tracking{% endblock %}
+
+{% block content %}
+<div class="mb-8 overflow-x-auto no-scrollbar">
+    <div class="flex gap-2 min-w-max">
+        <a href="{% url 'store:admin_orders' %}"
+            class="px-5 h-10 rounded-full flex items-center justify-center text-sm font-bold transition {% if not request.GET.status %}bg-primary text-[#1b170d]{% else %}bg-white text-gray-500 border border-gray-100{% endif %}">All
+            Orders</a>
+        <a href="?status=pending"
+            class="px-5 h-10 rounded-full flex items-center justify-center text-sm font-bold transition {% if request.GET.status == 'pending' %}bg-primary text-[#1b170d]{% else %}bg-white text-gray-500 border border-gray-100{% endif %}">Pending</a>
+        <a href="?status=processing"
+            class="px-5 h-10 rounded-full flex items-center justify-center text-sm font-bold transition {% if request.GET.status == 'processing' %}bg-primary text-[#1b170d]{% else %}bg-white text-gray-500 border border-gray-100{% endif %}">Processing</a>
+        <a href="?status=shipped"
+            class="px-5 h-10 rounded-full flex items-center justify-center text-sm font-bold transition {% if request.GET.status == 'shipped' %}bg-primary text-[#1b170d]{% else %}bg-white text-gray-500 border border-gray-100{% endif %}">Shipped</a>
+        <a href="?status=delivered"
+            class="px-5 h-10 rounded-full flex items-center justify-center text-sm font-bold transition {% if request.GET.status == 'delivered' %}bg-primary text-[#1b170d]{% else %}bg-white text-gray-500 border border-gray-100{% endif %}">Delivered</a>
+    </div>
+</div>
+
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
+                <tr>
+                    <th class="px-6 py-4 font-semibold">Order</th>
+                    <th class="px-6 py-4 font-semibold">Date</th>
+                    <th class="px-6 py-4 font-semibold">Customer</th>
+                    <th class="px-6 py-4 font-semibold">Payment</th>
+                    <th class="px-6 py-4 font-semibold">Status</th>
+                    <th class="px-6 py-4 font-semibold">Total</th>
+                    <th class="px-6 py-4 font-semibold text-right">Action</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-50">
+                {% for order in orders %}
+                <tr class="hover:bg-gray-50/50 transition">
+                    <td class="px-6 py-4">
+                        <span class="text-sm font-bold text-gray-900">#{{ order.order_number }}</span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-600">
+                        {{ order.created_at|date:"M d, Y" }}
+                        <span class="text-xs text-gray-400 block">{{ order.created_at|date:"H:i" }}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="min-w-0">
+                            <h4 class="text-sm font-bold text-gray-900 truncate">{{ order.shipping_full_name }}</h4>
+                            <p class="text-[10px] text-gray-500 truncate">{{ order.shipping_email }}</p>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-tight
+                        {% if order.payment_status == 'paid' %}bg-green-100 text-green-700
+                        {% elif order.payment_status == 'failed' %}bg-red-100 text-red-700
+                        {% else %}bg-gray-100 text-gray-600{% endif %}">
+                            {{ order.payment_status }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider 
+                        {% if order.status == 'delivered' %}bg-green-100 text-green-700
+                        {% elif order.status == 'pending' %}bg-yellow-100 text-yellow-700
+                        {% elif order.status == 'shipped' %}bg-blue-100 text-blue-700
+                        {% else %}bg-gray-100 text-gray-700{% endif %}">
+                            {{ order.get_status_display }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 font-bold text-sm text-gray-900">${{ order.total }}</td>
+                    <td class="px-6 py-4 text-right">
+                        <a href="{% url 'store:admin_order_detail' order.id %}"
+                            class="inline-flex h-9 px-4 items-center bg-admin-bg hover:bg-gray-100 text-gray-600 text-[11px] font-bold rounded-lg transition uppercase tracking-widest">Details</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="px-6 py-20 text-center text-gray-400 italic">
+                        <span class="material-symbols-outlined text-6xl mb-4 opacity-10">receipt_long</span>
+                        <p>No orders found.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

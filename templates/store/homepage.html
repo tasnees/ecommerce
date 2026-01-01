@@ -82,6 +82,13 @@
                     <span
                         class="absolute top-2 right-2 size-2 bg-primary rounded-full ring-2 ring-background-light dark:ring-background-dark"></span>
                 </a>
+                {% if user.is_staff %}
+                <a href="{% url 'store:admin_dashboard' %}"
+                    class="flex size-10 items-center justify-center text-primary rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition"
+                    title="Admin Dashboard">
+                    <span class="material-symbols-outlined text-[20px]">dashboard_customize</span>
+                </a>
+                {% endif %}
             </div>
         </div>
     </header>

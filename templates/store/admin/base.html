@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+{% load static %}
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin Dashboard - Ceramic & Co.</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eead2b",
+                        "admin-bg": "#f8f9fa",
+                        "admin-sidebar": "#1b170d",
+                        "admin-surface": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .sidebar-link-active {
+            background-color: rgba(238, 173, 43, 0.1);
+            color: #eead2b;
+            border-right: 4px solid #eead2b;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body class="bg-admin-bg font-display text-[#1b170d] antialiased">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-admin-sidebar text-white shrink-0 flex flex-col sticky top-0 h-screen">
+            <div class="p-6 border-b border-white/10">
+                <h1 class="text-xl font-bold tracking-tight">Ceramic <span class="text-primary">Admin</span></h1>
+            </div>
+            <nav class="flex-1 py-6">
+                <ul class="space-y-1">
+                    <li>
+                        <a href="{% url 'store:admin_dashboard' %}"
+                            class="flex items-center gap-3 px-6 py-3 transition hover:bg-white/5 {% if active_tab == 'dashboard' %}bg-primary/10 text-primary border-r-4 border-primary{% endif %}">
+                            <span class="material-symbols-outlined">dashboard</span>
+                            <span class="font-semibold">Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'store:admin_inventory' %}"
+                            class="flex items-center gap-3 px-6 py-3 transition hover:bg-white/5 {% if active_tab == 'inventory' %}bg-primary/10 text-primary border-r-4 border-primary{% endif %}">
+                            <span class="material-symbols-outlined">inventory_2</span>
+                            <span class="font-semibold">Inventory</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'store:admin_orders' %}"
+                            class="flex items-center gap-3 px-6 py-3 transition hover:bg-white/5 {% if active_tab == 'orders' %}bg-primary/10 text-primary border-r-4 border-primary{% endif %}">
+                            <span class="material-symbols-outlined">shopping_cart</span>
+                            <span class="font-semibold">Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'store:admin_customers' %}"
+                            class="flex items-center gap-3 px-6 py-3 transition hover:bg-white/5 {% if active_tab == 'customers' %}bg-primary/10 text-primary border-r-4 border-primary{% endif %}">
+                            <span class="material-symbols-outlined">person</span>
+                            <span class="font-semibold">Customers</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="p-6 border-t border-white/10">
+                <a href="{% url 'store:home' %}"
+                    class="flex items-center gap-3 text-sm text-white/60 hover:text-white transition">
+                    <span class="material-symbols-outlined text-[20px]">storefront</span>
+                    <span>Back to Store</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col">
+            <!-- Top Header -->
+            <header
+                class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 sticky top-0 z-10">
+                <h2 class="text-lg font-bold">{% block page_title %}Dashboard{% endblock %}</h2>
+                <div class="flex items-center gap-4">
+                    <div class="flex flex-col items-end">
+                        <span class="text-sm font-bold text-gray-900">{{ user.username }}</span>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-widest">Administrator</span>
+                    </div>
+                    <a href="{% url 'store:admin_logout' %}"
+                        class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-red-50 text-gray-400 hover:text-red-500 transition-all active:scale-95"
+                        title="Logout">
+                        <span class="material-symbols-outlined">logout</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="p-8">
+                <!-- Messages -->
+                {% if messages %}
+                <div class="mb-6">
+                    {% for message in messages %}
+                    <div
+                        class="p-4 rounded-xl {% if message.tags == 'success' %}bg-green-50 text-green-700 border border-green-200{% else %}bg-red-50 text-red-700 border border-red-200{% endif %} mb-4 flex justify-between items-center shadow-sm slide-in">
+                        <span class="font-medium text-sm">{{ message }}</span>
+                        <button onclick="this.parentElement.remove()"
+                            class="material-symbols-outlined text-sm">close</button>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Simple animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach((el, i) => {
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, i * 100);
+            });
+        });
+    </script>
+</body>
+
+</html>
