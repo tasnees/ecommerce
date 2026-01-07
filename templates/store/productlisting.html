@@ -85,6 +85,11 @@
                         class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">0</span>
                 </a>
                 {% if user.is_authenticated %}
+                <a href="{% url 'store:purchase_history' %}"
+                    class="flex items-center justify-center p-2 text-earth-dark dark:text-white hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors"
+                    title="My Orders">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                </a>
                 <a href="{% url 'store:logout' %}"
                     class="flex items-center justify-center p-2 text-earth-dark dark:text-white hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors">
                     <span class="material-symbols-outlined">logout</span>

@@ -491,6 +491,33 @@ def remove_from_wishlist(request, product_id):
     return redirect('store:wishlist')
 
 @login_required
+def order_list(request):
+    """Customer order history"""
+    from store.models import Order
+    orders = Order.objects.filter(user=request.user).order_by('-created_at')
+    
+    context = {
+        'orders': orders,
+    }
+    return render(request, 'store/order_list.html', context)
+
+@login_required
+def order_detail(request, order_number):
+    """Customer order detailed view"""
+    from store.models import Order
+    order = get_object_or_404(Order, order_number=order_number, user=request.user)
+    order_items = order.items.select_related('product').all()
+    
+    order_date = order.created_at.strftime("%B %d, %Y at %H:%M")
+    
+    context = {
+        'order': order,
+        'order_date_str': order_date,
+        'order_items': order_items,
+    }
+    return render(request, 'store/order_detail.html', context)
+
+@login_required
 def order_confirmation(request, order_number):
     """Order confirmation page"""
     from store.models import Order

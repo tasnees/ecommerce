@@ -23,10 +23,16 @@ urlpatterns = [
     path('cart/add/<int:product_id>/', views.add_to_cart, name='add_to_cart'),
     path('cart/update/<int:product_id>/', views.update_cart_quantity, name='update_cart_quantity'),
     path('cart/remove/<int:product_id>/', views.remove_from_cart, name='remove_from_cart'),
+    
+    # Orders
+    path('orders/', views.order_list, name='purchase_history'),
+    path('orders/<str:order_number>/', views.order_detail, name='order_detail'),
+    path('order/confirmation/<str:order_number>/', views.order_confirmation, name='order_confirmation'),
+    
+    # Wishlist
     path('wishlist/', views.wishlist, name='wishlist'),
     path('wishlist/add/<int:product_id>/', views.add_to_wishlist, name='add_to_wishlist'),
     path('wishlist/remove/<int:product_id>/', views.remove_from_wishlist, name='remove_from_wishlist'),
-    path('order/confirmation/<str:order_number>/', views.order_confirmation, name='order_confirmation'),
     
     # Admin Interface
     path('admin-dashboard/', admin_views.dashboard, name='admin_dashboard'),
@@ -37,6 +43,7 @@ urlpatterns = [
     path('admin-dashboard/orders/', admin_views.orders, name='admin_orders'),
     path('admin-dashboard/orders/<int:order_id>/', admin_views.order_detail, name='admin_order_detail'),
     path('admin-dashboard/customers/', admin_views.customers, name='admin_customers'),
+    path('admin-dashboard/analytics/', admin_views.analytics, name='admin_analytics'),
     path('admin-dashboard/login/', admin_views.admin_login, name='admin_login'),
     path('admin-dashboard/logout/', admin_views.admin_logout, name='admin_logout'),
 ]

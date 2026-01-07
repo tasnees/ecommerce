@@ -340,15 +340,24 @@
             <li>
                 {% if user.is_authenticated %}
                 <a class="flex flex-col items-center gap-1 text-gray-400 hover:text-[#1b170d] dark:hover:text-white transition"
-                    href="{% url 'store:logout' %}">
-                    <span class="material-symbols-outlined text-[24px]">logout</span>
-                    <span class="text-[10px] font-medium">Logout</span>
+                    href="{% url 'store:purchase_history' %}">
+                    <span class="material-symbols-outlined text-[24px]">receipt_long</span>
+                    <span class="text-[10px] font-medium">Orders</span>
                 </a>
                 {% else %}
                 <a class="flex flex-col items-center gap-1 text-gray-400 hover:text-[#1b170d] dark:hover:text-white transition"
                     href="{% url 'store:login' %}">
                     <span class="material-symbols-outlined text-[24px]">person</span>
                     <span class="text-[10px] font-medium">Login</span>
+                </a>
+                {% endif %}
+            </li>
+            <li>
+                {% if user.is_authenticated %}
+                <a class="flex flex-col items-center gap-1 text-gray-400 hover:text-[#1b170d] dark:hover:text-white transition"
+                    href="{% url 'store:logout' %}">
+                    <span class="material-symbols-outlined text-[24px]">logout</span>
+                    <span class="text-[10px] font-medium">Logout</span>
                 </a>
                 {% endif %}
             </li>

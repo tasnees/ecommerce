@@ -100,6 +100,11 @@
                     class="hidden sm:block p-2 text-text-main-light dark:text-text-main-dark hover:bg-stone-100 dark:hover:bg-stone-800 rounded-full transition-colors">
                     <span class="material-symbols-outlined text-[22px]">favorite</span>
                 </a>
+                <a href="{% url 'store:purchase_history' %}"
+                    class="hidden sm:block p-2 text-text-main-light dark:text-text-main-dark hover:bg-stone-100 dark:hover:bg-stone-800 rounded-full transition-colors"
+                    title="My Orders">
+                    <span class="material-symbols-outlined text-[22px]">receipt_long</span>
+                </a>
                 <a href="{% url 'store:cart' %}"
                     class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors relative">
                     <span class="material-symbols-outlined text-[22px]">shopping_bag</span>

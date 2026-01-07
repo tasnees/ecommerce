@@ -82,6 +82,13 @@
                             <span class="font-semibold">Customers</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="{% url 'store:admin_analytics' %}"
+                            class="flex items-center gap-3 px-6 py-3 transition hover:bg-white/5 {% if active_tab == 'analytics' %}bg-primary/10 text-primary border-r-4 border-primary{% endif %}">
+                            <span class="material-symbols-outlined">insights</span>
+                            <span class="font-semibold">Analytics</span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
             <div class="p-6 border-t border-white/10">

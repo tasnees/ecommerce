@@ -1,0 +1,204 @@
+{% extends 'store/admin/base.html' %}
+
+{% block extra_head %}
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block page_title %}Sales Analytics{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+    <!-- Revenue Distribution (Pie Chart) -->
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 fade-in overflow-hidden">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Revenue Distribution</h3>
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Top 5 Products</span>
+        </div>
+        <div class="relative h-[300px] flex items-center justify-center">
+            <canvas id="revenuePieChart"></canvas>
+            {% if not top_revenue_products %}
+            <div class="absolute inset-0 flex flex-col items-center justify-center bg-white/80 text-gray-400 italic">
+                <span class="material-symbols-outlined text-4xl mb-2 opacity-20">pie_chart</span>
+                <p>No sales data available</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Units Sold (Bar Chart) -->
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 fade-in overflow-hidden">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-bold text-gray-900">Units Sold</h3>
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Top 10 Products</span>
+        </div>
+        <div class="relative h-[300px] flex items-center justify-center">
+            <canvas id="quantityBarChart"></canvas>
+            {% if not top_quantity_products %}
+            <div class="absolute inset-0 flex flex-col items-center justify-center bg-white/80 text-gray-400 italic">
+                <span class="material-symbols-outlined text-4xl mb-2 opacity-20">bar_chart</span>
+                <p>No sales data available</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 gap-8">
+    <!-- Detailed Sales Data Table -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden fade-in">
+        <div class="px-6 py-4 border-b border-gray-50 flex items-center justify-between">
+            <h3 class="text-lg font-bold text-gray-900">Performance Summary</h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead class="bg-gray-50 text-gray-500 text-[10px] uppercase tracking-wider">
+                    <tr>
+                        <th class="px-6 py-4 font-black">Product Name</th>
+                        <th class="px-6 py-4 font-black text-center">Units Sold</th>
+                        <th class="px-6 py-4 font-black text-right">Total Revenue</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-50">
+                    {% for product in top_quantity_products %}
+                    <tr class="hover:bg-gray-50/50 transition">
+                        <td class="px-6 py-4">
+                            <span class="text-sm font-bold text-gray-900">{{ product.product_name }}</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="text-sm text-gray-600">{{ product.value|default:0 }}</span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <span class="text-sm font-black text-primary">
+                                {% for rev_prod in top_revenue_products %}
+                                {% if rev_prod.product_name == product.product_name %}
+                                ${{ rev_prod.value|default:0|floatformat:2 }}
+                                {% endif %}
+                                {% endfor %}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="px-6 py-12 text-center text-gray-400 italic">No sales recordings yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const primaryColor = '#eead2b';
+        const chartColors = ['#eead2b', '#1b170d', '#7c7c7c', '#d1d5db', '#f3f4f6'];
+
+        // Revenue Pie Chart
+        const revenueCtx = document.getElementById('revenuePieChart');
+        if (revenueCtx) {
+            try {
+                const revenueRaw = JSON.parse('{{ revenue_data_json|safe }}');
+                const revenueLabels = revenueRaw.map(item => item.product_name);
+                const revenueData = revenueRaw.map(item => item.value);
+
+                if (revenueLabels.length > 0) {
+                    new Chart(revenueCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: revenueLabels,
+                            datasets: [{
+                                data: revenueData,
+                                backgroundColor: chartColors,
+                                borderWidth: 0,
+                                hoverOffset: 20
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: '70%',
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                    labels: {
+                                        usePointStyle: true,
+                                        padding: 20,
+                                        font: {
+                                            size: 11,
+                                            family: "'Plus Jakarta Sans', sans-serif",
+                                            weight: 'bold'
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            } catch (e) {
+                console.error("Error loading revenue chart:", e);
+            }
+        }
+
+        // Quantity Bar Chart
+        const quantityCtx = document.getElementById('quantityBarChart');
+        if (quantityCtx) {
+            try {
+                const quantityRaw = JSON.parse('{{ quantity_data_json|safe }}');
+                const quantityLabels = quantityRaw.map(item => item.product_name);
+                const quantityData = quantityRaw.map(item => item.value);
+
+                if (quantityLabels.length > 0) {
+                    new Chart(quantityCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: quantityLabels,
+                            datasets: [{
+                                label: 'Units Sold',
+                                data: quantityData,
+                                backgroundColor: primaryColor,
+                                borderRadius: 8,
+                                hoverBackgroundColor: '#d4981e'
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    display: false
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: {
+                                        display: false
+                                    },
+                                    ticks: {
+                                        font: {
+                                            size: 10,
+                                            weight: 'bold'
+                                        }
+                                    }
+                                },
+                                x: {
+                                    grid: {
+                                        display: false
+                                    },
+                                    ticks: {
+                                        display: false
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            } catch (e) {
+                console.error("Error loading quantity chart:", e);
+            }
+        }
+    });
+</script>
+{% endblock %}

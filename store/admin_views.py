@@ -1,10 +1,12 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from django.db.models import Sum, Count
+from django.db.models import Sum, Count, F
 from .models import Product, Order, OrderItem, Category
 from django.contrib.auth.models import User
 from django.utils import timezone
 from datetime import timedelta
+import json
+from decimal import Decimal
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from functools import wraps
@@ -171,7 +173,65 @@ def order_detail(request, order_id):
         messages.success(request, f'Order {order.order_number} updated.')
         return redirect('store:admin_order_detail', order_id=order.id)
         
-    return render(request, 'store/admin/order_detail_fixed.html', {'order': order})
+    # Pre-calculate choices with selected flags to avoid template comparison issues
+    status_choices = [
+        {'code': code, 'label': label, 'selected': order.status == code}
+        for code, label in Order.STATUS_CHOICES
+    ]
+    payment_choices = [
+        {'code': code, 'label': label, 'selected': order.payment_status == code}
+        for code, label in Order.PAYMENT_STATUS_CHOICES
+    ]
+    
+    # Pre-format all prices to avoid template filter issues
+    order_items = []
+    for item in order.items.all():
+        order_items.append({
+            'product_name': item.product_name,
+            'product_price': f"{float(item.product_price):.2f}",
+            'quantity': item.quantity,
+            'total_price': f"{float(item.total_price):.2f}"
+        })
+    
+    context = {
+        'order': order,
+        'status_choices': status_choices,
+        'payment_choices': payment_choices,
+        'order_items': order_items,
+        'subtotal': f"{float(order.subtotal):.2f}",
+        'shipping_cost': f"{float(order.shipping_cost):.2f}",
+        'total': f"{float(order.total):.2f}",
+    }
+    return render(request, 'store/admin/order_detail_final.html', context)
+
+@admin_required
+def analytics(request):
+    """Sales Analytics & Visualizations"""
+    # Get paid order items
+    order_items = OrderItem.objects.filter(order__payment_status='paid')
+    
+    # Top products by revenue (for Pie Chart)
+    top_revenue_products = order_items.values('product_name').annotate(
+        value=Sum(F('quantity') * F('product_price'))
+    ).order_by('-value')[:5]
+    
+    # Top products by quantity (for Bar Chart)
+    top_quantity_products = order_items.values('product_name').annotate(
+        value=Sum('quantity')
+    ).order_by('-value')[:10]
+    
+    # Serialize to JSON with Decimal handling
+    revenue_json = json.dumps(list(top_revenue_products), default=float)
+    quantity_json = json.dumps(list(top_quantity_products), default=float)
+    
+    context = {
+        'top_revenue_products': list(top_revenue_products),
+        'top_quantity_products': list(top_quantity_products),
+        'revenue_data_json': revenue_json,
+        'quantity_data_json': quantity_json,
+        'active_tab': 'analytics'
+    }
+    return render(request, 'store/admin/analytics.html', context)
 
 @admin_required
 def customers(request):
