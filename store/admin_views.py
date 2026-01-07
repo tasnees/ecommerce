@@ -58,7 +58,7 @@ def inventory(request):
         'categories': categories,
         'active_tab': 'inventory'
     }
-    return render(request, 'store/admin/inventory.html', context)
+    return render(request, 'store/admin/inventory_v2.html', context)
 
 @admin_required
 def product_add(request):
